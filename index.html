@@ -114,6 +114,11 @@
                 </div>
             </div>
             <div class="category-tabs" id="filters-container" role="tablist" aria-label="Filtrar por categoría"></div>
+            <div class="catalog-demo-notice" id="catalog-demo-notice" role="status" hidden>
+                <span class="catalog-demo-icon" aria-hidden="true">✨</span>
+                <p>Vista previa con productos de ejemplo — conectá Firebase en <code>.env</code> para ver tu catálogo real.</p>
+                <button class="catalog-demo-dismiss" id="catalog-demo-dismiss" type="button" aria-label="Ocultar el aviso">Cerrar</button>
+            </div>
             <div class="catalog-summary" id="catalog-summary" role="status" aria-live="polite"></div>
             <div class="products-grid" id="products-grid" aria-busy="true"></div>
             <div class="load-more-container" id="load-more-container"></div>
@@ -222,8 +227,14 @@
         <div class="cart-footer">
             <button class="clear-cart" id="clear-cart-btn" type="button" hidden>Vaciar pedido</button>
             <div class="cart-total"><span>Total estimado</span><strong id="cart-total-price">$0</strong></div>
-            <button class="button whatsapp-checkout" id="checkout-btn" type="button">Enviar pedido por WhatsApp</button>
-            <p class="cart-footer-note">El mensaje queda preparado para que lo revises antes de enviarlo.</p>
+            <button class="button whatsapp-checkout" id="checkout-btn" type="button" data-mode="send">Enviar pedido por WhatsApp</button>
+            <p class="cart-footer-note" id="cart-footer-note">El mensaje queda preparado para que lo revises antes de enviarlo.</p>
+            <button class="copy-order" id="copy-order-btn" type="button" hidden>Copiar el pedido</button>
+            <p class="cart-demo-hint">Sin el número de WhatsApp del comercio configurado (<code>VITE_WHATSAPP_NUMBER</code>), el pedido se copia para que lo pegues a mano.</p>
+            <details class="order-preview" id="order-preview">
+                <summary>Ver el pedido para copiarlo a mano</summary>
+                <textarea id="order-preview-text" rows="9" readonly aria-label="Resumen del pedido para copiar"></textarea>
+            </details>
         </div>
     </aside>
 

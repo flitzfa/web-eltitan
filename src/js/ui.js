@@ -1,10 +1,13 @@
-import { PRODUCTS, CATEGORIES, getDb, WHATSAPP_NUMBER, ENABLE_STOCK, GITHUB_IMAGES_PAGES_BASE, GITHUB_IMAGES_CDN_BASE, GITHUB_IMAGES_RAW_BASE } from './firebase-config.js';
+import { PRODUCTS, CATEGORIES, getDb, FIREBASE_CONFIG_MISSING, WHATSAPP_NUMBER, ENABLE_STOCK, GITHUB_IMAGES_PAGES_BASE, GITHUB_IMAGES_CDN_BASE, GITHUB_IMAGES_RAW_BASE } from './firebase-config.js';
+import { DEMO_PRODUCTS, DEMO_CATEGORIES } from './demo-catalog.js';
 import { addToCart, announce, copyText, getProductCartQuantity } from './cart.js';
 
 const currency = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 });
 const focusableSelector = 'a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const PRODUCTS_PER_PAGE = 24;
 const MAX_AUTO_LOADS = 1;
+// Pequeña espera para que se vean los skeletons antes del catálogo de ejemplo
+const DEMO_LOAD_DELAY = 280;
 const fallbackImage = 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&q=80&w=800';
 
 let currentCategory = 'todos';
@@ -19,6 +22,9 @@ let productsLoaded = false;
 let productsError = null;
 let unsubscribeProducts = null;
 let unsubscribeCategories = null;
+// true cuando el catálogo viene de DEMO_PRODUCTS (no hay Firebase configurado)
+let demoMode = false;
+let demoTimer = null;
 let activeProduct = null;
 let activeVariant = '';
 let pendingProductId = '';
@@ -42,6 +48,9 @@ function safeString(value, fallback = '') {
 
 function safeUrl(value, fallback = '') {
     if (!value || typeof value !== 'string') return fallback;
+    // Las fotos de ejemplo del modo demo son SVG embebidos: no pasan por new URL().href
+    // (con rutas relativas las reescribiría) y son seguras por construcción.
+    if (/^data:image\/(svg\+xml|png|jpeg|webp);/i.test(value)) return value;
     try {
         const url = new URL(value, window.location.href);
         return ['http:', 'https:'].includes(url.protocol) ? url.href : fallback;
@@ -165,6 +174,9 @@ function readStateFromUrl() {
     currentCategory = safeString(params.get('categoria'), 'todos');
     currentSort = safeString(params.get('orden'), 'default');
     pendingProductId = safeString(params.get('producto'));
+    // ?demo=0 oculta el aviso de vista previa (útil para capturas del catálogo de ejemplo)
+    const demoNotice = document.getElementById('catalog-demo-notice');
+    if (demoNotice && params.get('demo') === '0') demoNotice.dataset.dismissed = 'true';
     const search = document.getElementById('product-search');
     const sort = document.getElementById('sort-select');
     if (search) search.value = currentSearch;
@@ -189,26 +201,26 @@ function listenToProducts() {
     renderSkeletons();
     const db = getDb();
     if (!db) {
-        productsLoaded = true;
-        renderProductsState();
+        // Sin Firestore usamos el catálogo de ejemplo (solo lectura, en memoria).
+        loadDemoCatalog();
         return;
     }
+    demoMode = false;
+    const demoIds = new Set(DEMO_PRODUCTS.map(product => product.id));
     unsubscribeProducts = db.collection('products').onSnapshot(snapshot => {
         PRODUCTS.length = 0;
         snapshot.forEach(doc => {
+            if (demoIds.has(doc.id)) return;
             const product = normalizeProduct(doc);
             if (!product.paused) PRODUCTS.push(product);
         });
         productsLoaded = true;
         productsError = null;
+        toggleDemoNotice(false);
         applyFilters();
         renderNewArrivals();
         renderHeroProduct();
-        if (pendingProductId) {
-            const targetProduct = PRODUCTS.find(item => item.id === pendingProductId);
-            pendingProductId = '';
-            if (targetProduct) openQuickView(targetProduct);
-        }
+        openPendingProduct();
     }, error => {
         console.error('Error al leer productos de Firebase:', error);
         productsLoaded = true;
@@ -217,11 +229,40 @@ function listenToProducts() {
     });
 }
 
+function openPendingProduct() {
+    if (!pendingProductId) return;
+    const targetProduct = PRODUCTS.find(item => item.id === pendingProductId);
+    pendingProductId = '';
+    if (targetProduct) openQuickView(targetProduct);
+}
+
+// Catálogo de ejemplo cuando no hay Firebase configurado (.env vacío): así el sitio
+// se ve completo recién clonado y se puede probar filtros y carrito sin backend.
+function loadDemoCatalog() {
+    demoTimer = window.setTimeout(() => {
+        demoMode = true;
+        PRODUCTS.length = 0;
+        DEMO_PRODUCTS.forEach(item => PRODUCTS.push(normalizeProduct({ id: item.id, data: () => item })));
+        if (!CATEGORIES.length) {
+            DEMO_CATEGORIES.forEach(item => CATEGORIES.push({ ...item }));
+        }
+        productsLoaded = true;
+        productsError = null;
+        toggleDemoNotice(true);
+        renderCategoryFilters();
+        applyFilters();
+        renderNewArrivals();
+        renderHeroProduct();
+        openPendingProduct();
+    }, DEMO_LOAD_DELAY);
+}
+
 function listenToCategories() {
     unsubscribeCategories?.();
     const db = getDb();
     if (!db) {
-        renderCategoryFilters();
+        // En modo demo las categorías salen de DEMO_CATEGORIES (las carga loadDemoCatalog).
+        if (demoMode || !FIREBASE_CONFIG_MISSING) renderCategoryFilters();
         return;
     }
     unsubscribeCategories = db.collection('categories').onSnapshot(snapshot => {
@@ -235,6 +276,12 @@ function listenToCategories() {
         console.error('Error al leer categorías de Firebase:', error);
         renderCategoryFilters();
     });
+}
+
+function toggleDemoNotice(visible) {
+    const notice = document.getElementById('catalog-demo-notice');
+    if (!notice) return;
+    notice.hidden = !visible || notice.dataset.dismissed === 'true';
 }
 
 function createCategoryButton(label, value, toneIndex = null) {
@@ -556,7 +603,7 @@ function createArrival(product) {
     button.type = 'button';
     button.setAttribute('aria-label', `Ver ${product.name}`);
     const media = makeElement('span', 'arrival-media');
-    const fallback = makeElement('span', 'image-fallback', 'L');
+    const fallback = makeElement('span', 'image-fallback', 'ET');
     fallback.setAttribute('aria-hidden', 'true');
     const image = document.createElement('img');
     image.src = imageForVariant(product, product.variants[0]);
@@ -843,10 +890,29 @@ function initConnectionStatus() {
 }
 
 function initWhatsAppLinks() {
+    // Sin VITE_WHATSAPP_NUMBER el enlace quedaría roto: lo ocultamos y el pedido se copia.
+    const links = ['header-whatsapp-link', 'footer-whatsapp-link', 'hero-whatsapp-link']
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+    if (!WHATSAPP_NUMBER) {
+        links.forEach(link => {
+            link.hidden = true;
+            link.setAttribute('aria-hidden', 'true');
+        });
+        return;
+    }
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('¡Hola El Titán! Quería hacer una consulta.')}`;
-    ['header-whatsapp-link', 'footer-whatsapp-link', 'hero-whatsapp-link'].forEach(id => {
-        const link = document.getElementById(id);
-        if (link) link.href = url;
+    links.forEach(link => { link.href = url; });
+}
+
+// Mensajes del modo demo (sin Firebase): explica por qué no hay catálogo real todavía.
+function initDemoNotice() {
+    const notice = document.getElementById('catalog-demo-notice');
+    if (!notice) return;
+    const dismiss = notice.querySelector('.catalog-demo-dismiss');
+    dismiss?.addEventListener('click', () => {
+        notice.hidden = true;
+        notice.dataset.dismissed = 'true';
     });
 }
 
@@ -886,8 +952,16 @@ function initHeaderScroll() {
     update();
 }
 
+// Marca el <body> cuando el catálogo corre con productos de ejemplo: el CSS muestra
+// ahí el aviso discreto (.catalog-demo-notice) y las pistas de configuración.
+function markDemoHint() {
+    if (FIREBASE_CONFIG_MISSING) document.documentElement.classList.add('is-demo');
+}
+
 function initPublicUI() {
     readStateFromUrl();
+    markDemoHint();
+    initDemoNotice();
     renderCategoryFilters();
     initCatalogControls();
     initQuickView();

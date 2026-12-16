@@ -754,6 +754,47 @@ h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.025em; 
     font-variant-numeric: tabular-nums;
 }
 
+/* Aviso discreto de la vista previa (solo cuando el catálogo usa productos de ejemplo) */
+.catalog-demo-notice {
+    margin: 18px 0 0;
+    padding: 10px 12px 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--gold-soft);
+    border-left: 3px solid var(--gold);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--gold-soft) 55%, var(--surface));
+    color: var(--ink-secondary);
+    font-size: var(--text-sm);
+}
+.catalog-demo-icon { flex-shrink: 0; font-size: 1rem; line-height: 1; }
+.catalog-demo-notice p { margin: 0; flex: 1; min-width: 0; text-wrap: pretty; }
+.catalog-demo-notice code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--surface);
+    font-size: 0.82em;
+}
+.catalog-demo-dismiss {
+    flex-shrink: 0;
+    min-height: 32px;
+    padding: 4px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 160ms var(--ease), border-color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.catalog-demo-dismiss:hover {
+    border-color: var(--gold);
+    background: var(--surface);
+    color: var(--ink);
+}
+
 /* Products Grid: the photo is the protagonist, the text stays calm underneath */
 .products-grid {
     display: grid;
@@ -1485,6 +1526,67 @@ h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.025em; 
     color: var(--muted);
     font-size: var(--text-sm);
     text-align: center;
+}
+.copy-order {
+    width: 100%;
+    min-height: 40px;
+    margin-top: 8px;
+    padding: 6px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: color 160ms var(--ease);
+}
+.copy-order:hover { color: var(--accent); }
+/* La pista de configuración del WhatsApp solo aparece cuando falta el número en .env */
+.cart-demo-hint { display: none; }
+html.no-whatsapp .cart-demo-hint {
+    display: block;
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--gold-soft);
+    color: #7a4a06;
+    font-size: var(--text-sm);
+    text-align: center;
+}
+html.no-whatsapp .cart-demo-hint code {
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: var(--surface);
+}
+/* Último recurso sin número de WhatsApp o si el navegador bloquea el portapapeles:
+   el pedido se ve en un textarea y se copia a mano. */
+.order-preview {
+    margin-top: 12px;
+    font-size: var(--text-sm);
+}
+.order-preview summary {
+    color: var(--muted);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+.order-preview summary::after { content: ' ⌄'; }
+.order-preview[open] summary::after { content: ' ⌃'; }
+.order-preview summary:focus-visible { outline-offset: 3px; }
+.order-preview textarea {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-alt, #fff);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    resize: vertical;
 }
 
 /* Confirm dialog */

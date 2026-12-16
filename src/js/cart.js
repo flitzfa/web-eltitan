@@ -1,6 +1,8 @@
 import { WHATSAPP_NUMBER } from './firebase-config.js';
 
-const STORAGE_KEY = 'cart';
+// Clave propia de El Titán (v1). La clave genérica 'cart' se lee una sola vez para no perder pedidos.
+const STORAGE_KEY = 'eltitan_cart_v1';
+const LEGACY_STORAGE_KEYS = ['cart'];
 const currency = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 });
 const focusableSelector = 'a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -19,6 +21,7 @@ function safeText(value, fallback = '') {
 
 function safeImageUrl(value) {
     if (!value || typeof value !== 'string') return '';
+    if (/^data:image\/(svg\+xml|png|jpeg|webp);/i.test(value)) return value;
     try {
         const url = new URL(value, window.location.href);
         return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
@@ -45,6 +48,17 @@ function normalizeCartItem(item) {
 function loadCart() {
     try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (Array.isArray(stored) && stored.length) return stored.map(normalizeCartItem).filter(Boolean);
+        // Migración: si todavía no hay pedido con la clave de El Titán, rescatamos el anterior.
+        for (const legacyKey of LEGACY_STORAGE_KEYS) {
+            const legacy = JSON.parse(localStorage.getItem(legacyKey) || '[]');
+            if (Array.isArray(legacy) && legacy.length) {
+                const migrated = legacy.map(normalizeCartItem).filter(Boolean);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+                localStorage.removeItem(legacyKey);
+                return migrated;
+            }
+        }
         return Array.isArray(stored) ? stored.map(normalizeCartItem).filter(Boolean) : [];
     } catch (error) {
         console.warn('No se pudo recuperar el pedido guardado.', error);
@@ -172,6 +186,9 @@ function renderCart() {
     clearButton.hidden = cart.length === 0;
     options.hidden = cart.length === 0;
     checkout.disabled = cart.length === 0;
+    // Sin WhatsApp configurado los botones copian el pedido en vez de abrir un wa.me roto.
+    syncCheckoutLabels();
+    syncOrderPreview();
 
     if (cart.length === 0) {
         const empty = makeElement('div', 'cart-empty');
@@ -341,28 +358,100 @@ function updatePaymentInfo() {
     if (payment && info) info.hidden = payment.value !== 'Transferencia';
 }
 
+// Mensaje pensado para leerse bien en WhatsApp y para que la app Android lo pueda parsear:
+// un renglón por producto con cantidad, nombre, referencia y subtotal, y el total marcado.
+function buildOrderMessage() {
+    const delivery = document.getElementById('delivery-method')?.value || 'A coordinar';
+    const payment = document.getElementById('payment-method')?.value || 'A coordinar';
+    let total = 0;
+    const lines = ['¡Hola *El Titán*! 🎈 Quiero hacer el siguiente pedido:', ''];
+    cart.forEach((item, index) => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+        const reference = item.sku ? ` (Ref: ${item.sku})` : '';
+        const variant = item.variant && item.variant !== 'Único' ? ` (${item.variant})` : '';
+        lines.push(`${index + 1}. ${item.quantity} × *${item.name}*${reference}${variant}: ${currency.format(subtotal)}`);
+    });
+    lines.push('', `*Total estimado: ${currency.format(total)}*`, '', `*Entrega:* ${delivery}`, `*Pago:* ${payment}`);
+    if (payment === 'Transferencia') lines.push('Adjunto el comprobante de la transferencia en este chat.');
+    if (!WHATSAPP_NUMBER) lines.push('', '_Escribí al comercio para confirmar la entrega._');
+    return lines.join('\n');
+}
+
+// Sin número de WhatsApp no abrimos un wa.me roto: copiamos el pedido y, además, lo
+// mostramos en un cuadro de texto para que se pueda copiar a mano si el portapapeles falla.
+function showOrderPreview() {
+    const preview = document.getElementById('order-preview');
+    if (!preview) return false;
+    preview.open = true;
+    const text = document.getElementById('order-preview-text');
+    text?.focus?.({ preventScroll: true });
+    text?.scrollIntoView?.({ block: 'nearest' });
+    return true;
+}
+
+function syncOrderPreview() {
+    const text = document.getElementById('order-preview-text');
+    if (!text) return;
+    text.value = cart.length ? buildOrderMessage() : '';
+    if (!cart.length) {
+        const preview = document.getElementById('order-preview');
+        if (preview) preview.open = false;
+    }
+}
+
+function sendOrderWithoutNumber(message) {
+    announce('Falta configurar el WhatsApp del comercio: copiamos tu pedido para que lo pegues en la app.');
+    copyText(message)
+        .then(() => announce('Pedido copiado. Nos falta configurar el número de WhatsApp del comercio (VITE_WHATSAPP_NUMBER).'))
+        .catch(() => {
+            showOrderPreview();
+            announce('No pudimos copiar el pedido: te lo dejamos listo para copiar a mano.');
+        });
+}
+
 function sendWhatsAppOrder() {
     if (!cart.length) {
         announce('Sumá al menos un producto para continuar.');
         return;
     }
-    const delivery = document.getElementById('delivery-method')?.value || 'A coordinar';
-    const payment = document.getElementById('payment-method')?.value || 'A coordinar';
-    let total = 0;
-    const lines = ['¡Hola! Me gustaría realizar un pedido:', ''];
-    cart.forEach(item => {
-        const subtotal = item.price * item.quantity;
-        total += subtotal;
-        const reference = item.sku ? ` (Ref: ${item.sku})` : '';
-        const variant = item.variant ? ` (${item.variant})` : '';
-        lines.push(`- *${item.name}*${reference}${variant} x${item.quantity}: ${currency.format(subtotal)}`);
-    });
-    lines.push('', `*Total estimado:* ${currency.format(total)}`, '', `*Método de entrega:* ${delivery}`, `*Método de pago:* ${payment}`);
-    if (payment === 'Transferencia') lines.push('_En breve te adjunto el comprobante de transferencia por aquí._');
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    const message = buildOrderMessage();
+    if (!WHATSAPP_NUMBER) {
+        sendOrderWithoutNumber(message);
+        return;
+    }
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+}
+
+// Botón "Copiar pedido" del carrito: sirve con o sin número configurado.
+function copyOrderMessage() {
+    if (!cart.length) {
+        announce('Sumá al menos un producto para continuar.');
+        return;
+    }
+    copyText(buildOrderMessage())
+        .then(() => announce('Pedido copiado. Ya lo podés pegar en WhatsApp.'))
+        .catch(() => {
+            showOrderPreview();
+            announce('No pudimos copiar el pedido: te lo dejamos listo para copiar a mano.');
+        });
+}
+
+// Ajusta los botones del pie del carrito según haya o no número de WhatsApp configurado.
+function syncCheckoutLabels() {
+    const checkout = document.getElementById('checkout-btn');
+    const copyButton = document.getElementById('copy-order-btn');
+    if (checkout) {
+        checkout.dataset.mode = WHATSAPP_NUMBER ? 'send' : 'copy';
+        if (!WHATSAPP_NUMBER) checkout.textContent = 'Copiar pedido';
+        else checkout.textContent = 'Enviar pedido por WhatsApp';
+    }
+    if (copyButton) copyButton.hidden = !WHATSAPP_NUMBER;
 }
 
 function initCart() {
+    // Sin número configurado el CSS muestra la pista de .env y el botón principal copia.
+    document.documentElement.classList.toggle('no-whatsapp', !WHATSAPP_NUMBER);
     drawer = document.getElementById('cart-modal');
     backdrop = document.getElementById('modal-backdrop');
     confirmModal = document.getElementById('confirm-modal');
@@ -376,7 +465,12 @@ function initCart() {
     });
     confirmModal?.addEventListener('keydown', trapConfirmFocus);
     document.getElementById('payment-method')?.addEventListener('change', updatePaymentInfo);
-    document.getElementById('checkout-btn')?.addEventListener('click', sendWhatsAppOrder);
+    // data-mode lo fija renderCart(): 'send' abre WhatsApp, 'copy' copia el pedido.
+    document.getElementById('checkout-btn')?.addEventListener('click', event => {
+        if (event.currentTarget.dataset.mode === 'copy') copyOrderMessage();
+        else sendWhatsAppOrder();
+    });
+    document.getElementById('copy-order-btn')?.addEventListener('click', copyOrderMessage);
     document.getElementById('transfer-info')?.addEventListener('click', event => {
         const button = event.target.closest('[data-copy]');
         if (!button) return;

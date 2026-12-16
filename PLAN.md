@@ -26,7 +26,7 @@
 - [x] **Etapa 2 — Identidad visual y diseño para cotillón y decoración**
   - Tarea: adaptar estilos en `src/css/` con la paleta de El Titán (marfil `#fffbf7`, coral-fucsia `#e11d68`, dorado `#d97706`, violeta `#7c3aed`), tipografía, hero, cards, badges, categorías, footer y textos al rubro cotillón/decoración, manteniendo responsive en celular y escritorio.
   - Terminado cuando: `npm run build` pasa y se verifica que no queden textos ni estilos de cosmética/Luana.
-- [ ] **Etapa 3 — Catálogo, filtros, carrito y pedido por WhatsApp**
+- [x] **Etapa 3 — Catálogo, filtros, carrito y pedido por WhatsApp**
   - Tarea: adaptar lógica de `src/js/` (Firestore con manejo limpio si faltan credenciales, búsqueda/categorías, carrusel, lightbox, SKU y carrito con mensaje de WhatsApp formateado para "El Titán").
   - Terminado cuando: `npm run build` pasa y el código no tiene referencias a Luana ni errores de consola al abrir en modo dev.
 - [ ] **Etapa 4 — Panel de administración web**
@@ -45,3 +45,4 @@
 
 - **Etapa 1 (aprobada):** Base web Vite + PWA + catálogo + panel admin portada a `web-eltitan` (traída desde worktree `deepai-code/implement-etapa-1`), íconos ET en `public/`, `VITE_GITHUB_IMAGES_REPO` configurable y fix de carga del SDK de Firebase sin `.env`. `npm run build` OK (`dist/index.html` y `dist/admin.html`). Queda 1 comentario CSS (`src/css/main.css:613`) que se limpia en Etapa 2.
 - **Etapa 2 (aprobada):** Nueva identidad visual de El Titán (`#fffbf7`, `#e11d68`, `#d97706`, `#7c3aed`, `#1f1a24`) aplicada a catálogo y panel admin, hero con confeti en CSS puro, microcopy de cotillón y decoración, 0 menciones a Luana/cosmética, 0 mojibake, `npm run build` OK (304ms).
+- **Etapa 3 (aprobada):** Modo demo automático sin `.env` (`src/js/demo-catalog.js`, 7 productos de cotillón con SVGs propios y banner de vista previa), carrito con `eltitan_cart_v1`, mensaje WhatsApp de El Titán con fallback copiable si falta `VITE_WHATSAPP_NUMBER`. 0 menciones a Luana/cosmética, 0 mojibake, `npm run build` OK (366ms).

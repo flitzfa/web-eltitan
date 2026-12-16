@@ -59,7 +59,8 @@ const requiredKeys = [
 ];
 const missingKeys = requiredKeys.filter((key) => !cleanValue(env[key]));
 
-// true cuando faltan credenciales en .env (se usa para el mensaje correcto en el panel).
+// true cuando faltan credenciales en .env: el catálogo público entra en modo demostración
+// con DEMO_PRODUCTS / DEMO_CATEGORIES y el panel muestra el mensaje de configuración.
 export const FIREBASE_CONFIG_MISSING = missingKeys.length > 0;
 
 // Placeholders para que createApp/initializeApp nunca reciba valores undefined
