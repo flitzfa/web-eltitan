@@ -20,7 +20,7 @@
 ## Etapas
 
 ### Parte 1: Web catálogo + Panel Admin
-- [ ] **Etapa 1 — Base del proyecto web y estructura**
+- [x] **Etapa 1 — Base del proyecto web y estructura**
   - Tarea: armar la estructura Vite + PWA + `index.html` + `admin.html` + `firestore.rules` + `.env.example` + `package.json` + `vite.config.js` en la raíz tomando como base `web luani`, adaptando nombres, rutas (`base: '/web-eltitan/'`), manifest PWA para "El Titán" y sin referencias a Maquillajes Luana.
   - Terminado cuando: `npm install` y `npm run build` pasan sin errores.
 - [ ] **Etapa 2 — Identidad visual y diseño para cotillón y decoración**
@@ -43,4 +43,4 @@
 
 ## Bitácora
 
-- _Se completará automáticamente a medida que se apruebe cada etapa._
+- **Etapa 1 (aprobada):** Base web Vite + PWA + catálogo + panel admin portada a `web-eltitan` (traída desde worktree `deepai-code/implement-etapa-1`), íconos ET en `public/`, `VITE_GITHUB_IMAGES_REPO` configurable y fix de carga del SDK de Firebase sin `.env`. `npm run build` OK (`dist/index.html` y `dist/admin.html`). Queda 1 comentario CSS (`src/css/main.css:613`) que se limpia en Etapa 2.

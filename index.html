@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Catálogo de El Titán · Cotillón y Decoración. Elegí tus productos para fiestas y eventos y coordiná el pedido por WhatsApp.">
+    <meta name="theme-color" content="#fffbf7">
+    <meta name="author" content="El Titán">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="El Titán · Catálogo">
+    <meta property="og:description" content="Mirá el catálogo, armá tu pedido y coordiná por WhatsApp.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:locale" content="es_AR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="El Titán · Catálogo">
+    <meta name="twitter:description" content="Mirá el catálogo, armá tu pedido y coordiná por WhatsApp.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=80">
+    <title>El Titán · Catálogo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://firestore.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/css/main.css">
+</head>
+<body>
+    <a class="skip-link" href="#catalogo">Ir al catálogo</a>
+    <div class="connection-status" id="connection-status" role="status" aria-live="polite" hidden>Estás sin conexión. Mostramos lo último que quedó guardado en este dispositivo.</div>
+
+    <header class="site-header" id="main-header">
+        <div class="header-inner">
+            <a class="brand" href="#top" aria-label="El Titán, ir al inicio">
+                <span class="brand-name">El Titán</span>
+                <span class="brand-kind">Cotillón &amp; Decoración</span>
+            </a>
+            <nav class="header-actions" aria-label="Navegación principal">
+                <a class="header-link" href="#nuevos-ingresos">Novedades</a>
+                <a class="header-link" href="#catalogo">Catálogo</a>
+                <a class="header-link" id="header-whatsapp-link" href="#" target="_blank" rel="noopener">Consultas</a>
+                <button class="cart-trigger" id="cart-trigger" type="button" aria-haspopup="dialog" aria-controls="cart-modal">
+                    <span class="bag-icon" aria-hidden="true"></span>
+                    <span class="cart-trigger-label">Pedido</span>
+                    <span class="cart-count" id="cart-count" aria-label="0 productos">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="top" aria-labelledby="hero-title">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <h1 id="hero-title">Todo para tu fiesta, en un solo lugar</h1>
+                    <p class="hero-text">Globos, cotillón, decoración y detalles para cumpleaños, eventos y fiestas temáticas. Armá tu pedido y coordinamos la entrega por WhatsApp.</p>
+                    <div class="hero-actions">
+                        <a class="button button--primary" href="#catalogo">Explorar catálogo</a>
+                    </div>
+                </div>
+                <div class="hero-stage" id="hero-stage" aria-label="Productos destacados">
+                    <div class="hero-stage-placeholder" aria-hidden="true"></div>
+                    <div class="hero-stage-placeholder" aria-hidden="true"></div>
+                    <div class="hero-stage-placeholder" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="arrivals-section section-shell" id="nuevos-ingresos" aria-labelledby="arrivals-title" hidden>
+            <div class="section-heading section-heading--inline">
+                <h2 id="arrivals-title">Nuevos ingresos</h2>
+                <div class="arrivals-actions">
+                    <div class="arrivals-nav" aria-label="Desplazar nuevos ingresos">
+                        <button class="carousel-arrow" id="arrivals-prev" type="button" aria-label="Ver anteriores">
+                            <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <button class="carousel-arrow" id="arrivals-next" type="button" aria-label="Ver siguientes">
+                            <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <a class="text-link" href="#catalogo">Ver todo el catálogo</a>
+                </div>
+            </div>
+            <div class="arrivals-track" id="new-arrivals-track" tabindex="0" aria-label="Nuevos ingresos. Deslizá para ver más."></div>
+        </section>
+
+        <section class="catalog section-shell" id="catalogo" aria-labelledby="catalog-title">
+            <div class="catalog-heading">
+                <div class="section-heading">
+                    <h2 id="catalog-title">Catálogo completo</h2>
+                    <p>Buscá por nombre o código, o filtrá por categoría.</p>
+                </div>
+                <div class="catalog-tools">
+                    <div class="search-field">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="m21 21-4.3-4.3m2.3-5.2a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        <label class="sr-only" for="product-search">Buscar productos</label>
+                        <input id="product-search" name="product-search" type="search" placeholder="Buscar globos, cotillón, velas..." autocomplete="off">
+                        <button id="clear-search-btn" class="clear-search" type="button" aria-label="Limpiar búsqueda" hidden>×</button>
+                    </div>
+                    <div class="sort-field">
+                        <label for="sort-select">Ordenar por</label>
+                        <select id="sort-select" name="sort">
+                            <option value="default">Más recientes</option>
+                            <option value="name-asc">Nombre A a Z</option>
+                            <option value="name-desc">Nombre Z a A</option>
+                            <option value="price-asc">Menor precio</option>
+                            <option value="price-desc">Mayor precio</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="category-tabs" id="filters-container" role="tablist" aria-label="Filtrar por categoría"></div>
+            <div class="catalog-summary" id="catalog-summary" role="status" aria-live="polite"></div>
+            <div class="products-grid" id="products-grid" aria-busy="true"></div>
+            <div class="load-more-container" id="load-more-container"></div>
+        </section>
+
+        <section class="shopping-notes" aria-labelledby="how-to-buy-title">
+            <div class="shopping-notes-inner">
+                <h2 id="how-to-buy-title">Comprá en tres pasos simples</h2>
+                <div class="shopping-steps">
+                    <div class="shopping-step">
+                        <h3>Elegí tus productos</h3>
+                        <p>Revisá colores, variantes y precios actualizados sin apuro desde el celular o la compu.</p>
+                    </div>
+                    <div class="shopping-step">
+                        <h3>Armá tu pedido</h3>
+                        <p>Sumá todo a tu bolsa y elegí si preferís efectivo o transferencia y cómo retirarlo.</p>
+                    </div>
+                    <div class="shopping-step">
+                        <h3>Coordiná por WhatsApp</h3>
+                        <p>Tu detalle se arma listo para enviar. Te respondemos rápido para acordar la entrega.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="brand-name">El Titán</span>
+                <p>Cotillón, decoración y artículos para fiestas elegidos para que tu evento brille.</p>
+            </div>
+            <div class="footer-meta">
+                <div class="footer-links">
+                    <a id="footer-whatsapp-link" href="#" target="_blank" rel="noopener">WhatsApp</a>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+                </div>
+                <p class="footer-small">Isidro Casanova, Buenos Aires. Atención de lunes a sábado, de 10 a 20 h.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden></div>
+
+    <section class="quick-view" id="quick-view" role="dialog" aria-modal="true" aria-labelledby="quick-view-title" aria-hidden="true" hidden>
+        <div class="quick-view-handle" aria-hidden="true"></div>
+        <button class="icon-button modal-close" id="quick-view-close" type="button" aria-label="Cerrar detalle">×</button>
+        <div class="quick-view-layout">
+            <div class="quick-view-media">
+                <span class="image-fallback" aria-hidden="true">El Titán</span>
+                <img id="quick-view-image" alt="" width="720" height="860">
+            </div>
+            <div class="quick-view-info">
+                <p class="quick-view-category" id="quick-view-category"></p>
+                <h2 id="quick-view-title"></h2>
+                <p class="quick-view-price" id="quick-view-price"></p>
+                <fieldset class="variant-picker" id="quick-view-variants">
+                    <legend>Elegí una opción</legend>
+                    <div class="variant-options" id="quick-view-variant-options" role="radiogroup" aria-label="Opciones del producto"></div>
+                </fieldset>
+                <p class="quick-view-selection" id="quick-view-selection" aria-live="polite"></p>
+                <div class="quick-view-actions">
+                    <button class="button button--primary button--full" id="quick-view-add" type="button">Agregar al pedido</button>
+                    <button class="quick-view-share" id="quick-view-share" type="button">Copiar enlace del producto</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <aside class="cart-drawer" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" hidden>
+        <div class="cart-header">
+            <h2 id="cart-title">Tu pedido</h2>
+            <button class="icon-button" id="cart-close" type="button" aria-label="Cerrar pedido">×</button>
+        </div>
+        <div class="cart-body">
+            <div class="cart-items" id="cart-items"></div>
+            <div class="cart-options" id="cart-options">
+                <div class="field-group">
+                    <label for="delivery-method">Entrega</label>
+                    <select id="delivery-method" name="delivery-method">
+                        <option value="Punto de encuentro">Punto de encuentro (a coordinar)</option>
+                        <option value="Retiro por domicilio">Retiro por domicilio (Isidro Casanova)</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="payment-method">Pago</label>
+                    <select id="payment-method" name="payment-method">
+                        <option value="Efectivo">Efectivo al entregar</option>
+                        <option value="Transferencia">Transferencia bancaria</option>
+                    </select>
+                </div>
+                <div class="transfer-box" id="transfer-info" hidden>
+                    <strong>Datos de transferencia</strong>
+                    <div class="transfer-row">
+                        <span>CVU: 0000003100039237089283</span>
+                        <button class="copy-button" type="button" data-copy="0000003100039237089283" data-copy-label="CVU">Copiar</button>
+                    </div>
+                    <div class="transfer-row">
+                        <span>Alias: fajardo12.mp</span>
+                        <button class="copy-button" type="button" data-copy="fajardo12.mp" data-copy-label="Alias">Copiar</button>
+                    </div>
+                    <p>Después enviá el comprobante por WhatsApp.</p>
+                </div>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <button class="clear-cart" id="clear-cart-btn" type="button" hidden>Vaciar pedido</button>
+            <div class="cart-total"><span>Total estimado</span><strong id="cart-total-price">$0</strong></div>
+            <button class="button whatsapp-checkout" id="checkout-btn" type="button">Continuar por WhatsApp</button>
+            <p class="cart-footer-note">El mensaje queda preparado para que lo revises antes de enviarlo.</p>
+        </div>
+    </aside>
+
+    <div class="confirm-overlay" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message" aria-hidden="true" hidden>
+        <div class="confirm-dialog">
+            <h2 id="confirm-title">¿Vaciar el pedido?</h2>
+            <p id="confirm-message">Se van a quitar todos los productos que sumaste hasta ahora.</p>
+            <div class="confirm-actions">
+                <button class="button button--quiet" id="confirm-cancel" type="button">Cancelar</button>
+                <button class="button button--primary" id="confirm-accept" type="button">Sí, vaciar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script type="module" src="src/js/main.js"></script>
+</body>
+</html>

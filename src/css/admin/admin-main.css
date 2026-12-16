@@ -1,0 +1,8 @@
+/* =========================================================
+   Admin — Main CSS
+   Importa todos los módulos del panel de administración
+   ========================================================= */
+
+@import url('./base/admin-variables.css');
+@import url('./components/login.css');
+@import url('./components/dashboard.css');

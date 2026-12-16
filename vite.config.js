@@ -1,0 +1,33 @@
+import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+export default defineConfig({
+  base: '/web-eltitan/',
+  plugins: [
+    VitePWA({
+      registerType: 'autoUpdate',
+      injectRegister: 'auto',
+      manifest: {
+        name: 'El Titán — Cotillón & Decoración',
+        short_name: 'El Titán',
+        description: 'Catálogo de cotillón, decoración y artículos para fiestas',
+        theme_color: '#fffbf7',
+        background_color: '#fffbf7',
+        display: 'standalone',
+        start_url: '/web-eltitan/',
+        icons: [
+          { src: 'android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'android-chrome-512x512.png', sizes: '512x512', type: 'image/png' }
+        ]
+      }
+    })
+  ],
+  build: {
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        admin: 'admin.html'
+      }
+    }
+  }
+});
