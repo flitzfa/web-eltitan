@@ -1,36 +1,36 @@
 /* =========================================================
    Variables y reset del panel de administración
-   Paleta de El Titán: marfil cálido, coral-fucsia, dorado y violeta
+   Paleta de El Titán: cobalto eléctrico, marigold y galería luminosa
    ========================================================= */
 :root {
-    --color-cream: #fffbf7;
+    --color-cream: #f6f8fc;
     --color-cream-warm: #ffffff;
-    --color-sand: #f0e0d2;
-    --color-sand-soft: #fff2e8;
-    --color-terracotta: #e11d68;
-    --color-terracotta-dark: #be1256;
-    --color-terracotta-light: rgba(225, 29, 104, 0.1);
-    --color-coffee: #4a3f52;
-    --color-coffee-deep: #1f1a24;
-    --color-gold: #d97706;
+    --color-sand: #dce5f4;
+    --color-sand-soft: #eaeff8;
+    --color-terracotta: #1d4ed8;
+    --color-terracotta-dark: #1e40af;
+    --color-terracotta-light: rgba(29, 78, 216, 0.1);
+    --color-coffee: #334155;
+    --color-coffee-deep: #0c152b;
+    --color-gold: #f59e0b;
     --color-gold-soft: #fef3c7;
-    --color-violet: #7c3aed;
-    --color-violet-soft: #f3e8ff;
-    --color-text: #1f1a24;
-    --color-text-soft: #6e6276;
-    --color-line: rgba(31, 26, 36, 0.12);
-    --color-line-soft: #f6ece4;
+    --color-violet: #2563eb;
+    --color-violet-soft: #eff6ff;
+    --color-text: #0c152b;
+    --color-text-soft: #52627a;
+    --color-line: rgba(12, 21, 43, 0.11);
+    --color-line-soft: #eaeff8;
     --color-danger: #b91c1c;
     --color-danger-light: rgba(185, 28, 28, 0.1);
-    --color-success: #157347;
+    --color-success: #15803d;
     --color-white: #ffffff;
 
-    --font-serif: 'Instrument Serif', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-serif: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-    --shadow-soft: 0 4px 18px rgba(35, 25, 45, 0.06);
-    --shadow-elev: 0 14px 38px rgba(35, 25, 45, 0.1);
-    --shadow-deep: 0 24px 60px rgba(35, 25, 45, 0.16);
+    --shadow-soft: 0 4px 18px rgba(12, 21, 43, 0.06);
+    --shadow-elev: 0 14px 38px rgba(12, 21, 43, 0.1);
+    --shadow-deep: 0 24px 60px rgba(12, 21, 43, 0.16);
 
     --radius-sm: 8px;
     --radius-md: 14px;

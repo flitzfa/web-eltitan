@@ -636,7 +636,11 @@ function renderHeroProduct() {
     const stage = document.getElementById('hero-stage');
     if (!stage) return;
     const featured = [...PRODUCTS].sort((a, b) => b.createdAt - a.createdAt).slice(0, 3);
-    if (!featured.length) return;
+    if (!featured.length) {
+        stage.hidden = true;
+        return;
+    }
+    stage.hidden = false;
 
     const fragment = document.createDocumentFragment();
     featured.forEach((product, index) => {

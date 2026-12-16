@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="El Titán · Cotillón y Decoración. Globos, velas, descartables y detalles para cumpleaños, eventos y fiestas. Armá tu pedido y coordiná la entrega por WhatsApp.">
-    <meta name="theme-color" content="#fffbf7">
+    <meta name="theme-color" content="#0c152b">
     <meta name="author" content="El Titán">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://firestore.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="src/css/main.css">
 </head>
 <body>
@@ -51,16 +51,27 @@
 
     <main>
         <section class="hero" id="top" aria-labelledby="hero-title">
+            <svg class="hero-art" aria-hidden="true" viewBox="0 0 420 420" fill="none">
+                <circle cx="310" cy="110" r="96" fill="url(#titanSun)" opacity="0.92"/>
+                <circle cx="176" cy="238" r="56" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+                <path d="M110 72L122 104L154 116L122 128L110 160L98 128L66 116L98 104L110 72Z" fill="#F59E0B" opacity="0.88"/>
+                <path d="M358 264L365 282L383 289L365 296L358 314L351 296L333 289L351 282L358 264Z" fill="#60A5FA" opacity="0.9"/>
+                <path d="M214 68C242 96 254 134 236 176C222 208 242 246 286 266" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 12"/>
+                <defs>
+                    <radialGradient id="titanSun" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(284 82) rotate(48) scale(140)">
+                        <stop stop-color="#FDE68A"/>
+                        <stop offset="0.55" stop-color="#F59E0B"/>
+                        <stop offset="1" stop-color="#EA580C"/>
+                    </radialGradient>
+                </defs>
+            </svg>
             <div class="hero-inner">
                 <div class="hero-copy">
-                    <p class="hero-badge">Cotillón &amp; decoración para cada festejo</p>
-                    <h1 id="hero-title">Todo para tu fiesta, <em>en un solo lugar</em></h1>
-                    <p class="hero-text">Globos, velas, descartables, guirnaldas y detalles para cumpleaños, aniversarios y eventos. Armá tu pedido desde el celular y coordinamos la entrega por WhatsApp.</p>
+                    <h1 id="hero-title">Todo para armar tu fiesta</h1>
+                    <p class="hero-text">Globos, velas, guirnaldas y descartables en Isidro Casanova. Elegí lo que necesitás y coordinamos tu pedido por WhatsApp.</p>
                     <div class="hero-actions">
-                        <a class="button button--primary" href="#catalogo">Explorar catálogo</a>
-                        <a class="button button--quiet" id="hero-whatsapp-link" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+                        <a class="button button--sun" href="#catalogo">Ver catálogo</a>
                     </div>
-                    <p class="hero-note">Retiro en Isidro Casanova o punto de encuentro a coordinar.</p>
                 </div>
                 <div class="hero-stage" id="hero-stage" aria-label="Productos destacados">
                     <div class="hero-stage-placeholder" aria-hidden="true"></div>
@@ -116,7 +127,7 @@
             <div class="category-tabs" id="filters-container" role="tablist" aria-label="Filtrar por categoría"></div>
             <div class="catalog-demo-notice" id="catalog-demo-notice" role="status" hidden>
                 <span class="catalog-demo-icon" aria-hidden="true">✨</span>
-                <p>Vista previa con productos de ejemplo — conectá Firebase en <code>.env</code> para ver tu catálogo real.</p>
+                <p>Vista previa con productos de ejemplo. Conectá Firebase en <code>.env</code> para ver tu catálogo real.</p>
                 <button class="catalog-demo-dismiss" id="catalog-demo-dismiss" type="button" aria-label="Ocultar el aviso">Cerrar</button>
             </div>
             <div class="catalog-summary" id="catalog-summary" role="status" aria-live="polite"></div>
@@ -129,14 +140,17 @@
                 <h2 id="how-to-buy-title">Tu pedido de fiesta en tres pasos</h2>
                 <div class="shopping-steps">
                     <div class="shopping-step">
+                        <span class="shopping-step-num" aria-hidden="true">1</span>
                         <h3>Elegí tus productos</h3>
                         <p>Mirá fotos, colores y variantes con precios siempre actualizados, desde el celular o la compu.</p>
                     </div>
                     <div class="shopping-step">
+                        <span class="shopping-step-num" aria-hidden="true">2</span>
                         <h3>Armá tu pedido</h3>
                         <p>Sumá globos, velas y decoración a tu pedido y elegí pago en efectivo o transferencia.</p>
                     </div>
                     <div class="shopping-step">
+                        <span class="shopping-step-num" aria-hidden="true">3</span>
                         <h3>Coordiná por WhatsApp</h3>
                         <p>Tu lista queda armada para enviar. Te contestamos al toque para acordar día, horario y forma de entrega.</p>
                     </div>

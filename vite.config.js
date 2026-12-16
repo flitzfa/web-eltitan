@@ -11,8 +11,8 @@ export default defineConfig({
         name: 'El Titán — Cotillón & Decoración',
         short_name: 'El Titán',
         description: 'Catálogo de cotillón, decoración y artículos para fiestas',
-        theme_color: '#fffbf7',
-        background_color: '#fffbf7',
+        theme_color: '#0c152b',
+        background_color: '#f6f8fc',
         display: 'standalone',
         start_url: '/web-eltitan/',
         icons: [
