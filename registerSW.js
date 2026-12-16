@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/web-eltitan/sw.js', { scope: '/web-eltitan/' })})}

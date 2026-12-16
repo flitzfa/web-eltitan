@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="El Titán">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e11d68"/>
+      <stop offset="1" stop-color="#a80e4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <g font-family="Georgia, 'Times New Roman', serif" font-weight="bold">
+    <text x="12" y="43" font-size="27" fill="#ffffff">E</text>
+    <text x="27" y="43" font-size="27" fill="#f7c75a">T</text>
+  </g>
+</svg>
