@@ -7,7 +7,7 @@ import androidx.compose.runtime.Immutable
 data class Product(
     val id: String = UUID.randomUUID().toString(),
     val name: String = "",
-    val category: String = "rostro",
+    val category: String = "globos",
     val price: Double = 0.0,
     val costPrice: Double = 0.0,
     val image: String = "",
@@ -45,7 +45,7 @@ data class Product(
         // Crea una instancia de Product a partir de datos recuperados de Firestore
         fun fromMap(docId: String, map: Map<String, Any>): Product {
             val name = map["name"] as? String ?: ""
-            val category = map["category"] as? String ?: "rostro"
+            val category = map["category"] as? String ?: "globos"
             val price = when (val p = map["price"]) {
                 is Number -> p.toDouble()
                 is String -> p.toDoubleOrNull() ?: 0.0

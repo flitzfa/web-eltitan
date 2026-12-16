@@ -85,10 +85,11 @@ class ProductRepository(private val context: Context) {
                     // Poblamos con categorías por defecto si la colección en la nube está completamente vacía
                     if (list.isEmpty()) {
                         val defaults = listOf(
-                            Category(id = "rostro", name = "Rostro", icon = "✨"),
-                            Category(id = "labios", name = "Labios", icon = "💄"),
-                            Category(id = "ojos", name = "Ojos", icon = "👁️"),
-                            Category(id = "cara", name = "Cara", icon = "👩‍🦰")
+                            Category(id = "globos", name = "Globos", icon = "🎈"),
+                            Category(id = "decoracion", name = "Decoración", icon = "🎉"),
+                            Category(id = "velas", name = "Velas", icon = "🕯️"),
+                            Category(id = "descartables", name = "Descartables", icon = "🥤"),
+                            Category(id = "cotillon", name = "Cotillón", icon = "🎊")
                         )
                         for (cat in defaults) {
                             try {
