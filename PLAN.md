@@ -23,7 +23,7 @@
 - [x] **Etapa 1 — Base del proyecto web y estructura**
   - Tarea: armar la estructura Vite + PWA + `index.html` + `admin.html` + `firestore.rules` + `.env.example` + `package.json` + `vite.config.js` en la raíz tomando como base `web luani`, adaptando nombres, rutas (`base: '/web-eltitan/'`), manifest PWA para "El Titán" y sin referencias a Maquillajes Luana.
   - Terminado cuando: `npm install` y `npm run build` pasan sin errores.
-- [ ] **Etapa 2 — Identidad visual y diseño para cotillón y decoración**
+- [x] **Etapa 2 — Identidad visual y diseño para cotillón y decoración**
   - Tarea: adaptar estilos en `src/css/` con la paleta de El Titán (marfil `#fffbf7`, coral-fucsia `#e11d68`, dorado `#d97706`, violeta `#7c3aed`), tipografía, hero, cards, badges, categorías, footer y textos al rubro cotillón/decoración, manteniendo responsive en celular y escritorio.
   - Terminado cuando: `npm run build` pasa y se verifica que no queden textos ni estilos de cosmética/Luana.
 - [ ] **Etapa 3 — Catálogo, filtros, carrito y pedido por WhatsApp**
@@ -44,3 +44,4 @@
 ## Bitácora
 
 - **Etapa 1 (aprobada):** Base web Vite + PWA + catálogo + panel admin portada a `web-eltitan` (traída desde worktree `deepai-code/implement-etapa-1`), íconos ET en `public/`, `VITE_GITHUB_IMAGES_REPO` configurable y fix de carga del SDK de Firebase sin `.env`. `npm run build` OK (`dist/index.html` y `dist/admin.html`). Queda 1 comentario CSS (`src/css/main.css:613`) que se limpia en Etapa 2.
+- **Etapa 2 (aprobada):** Nueva identidad visual de El Titán (`#fffbf7`, `#e11d68`, `#d97706`, `#7c3aed`, `#1f1a24`) aplicada a catálogo y panel admin, hero con confeti en CSS puro, microcopy de cotillón y decoración, 0 menciones a Luana/cosmética, 0 mojibake, `npm run build` OK (304ms).

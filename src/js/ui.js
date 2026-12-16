@@ -358,7 +358,7 @@ function renderProductsState() {
     }
     if (!productsLoaded) return;
     if (!PRODUCTS.length) {
-        grid.replaceChildren(createState('Todavía no hay productos', 'Cuando El Titán publique productos desde el panel, van a aparecer acá.'));
+        grid.replaceChildren(createState('Todavía no hay productos', 'Cuando El Titán cargue globos, velas y decoración desde el panel, van a aparecer acá. Mientras tanto, escribinos por WhatsApp y te armamos el pedido.'));
         updateCatalogSummary(0);
         return;
     }
@@ -374,7 +374,7 @@ function renderProductsState() {
             applyFilters();
             writeStateToUrl();
         };
-        grid.replaceChildren(createState('No encontramos productos', 'Probá con otra búsqueda o elegí otra categoría.', 'Ver todo', clear));
+        grid.replaceChildren(createState('No encontramos productos', 'Probá con otra búsqueda (globos, velas, cotillón) o elegí otra categoría.', 'Ver todo', clear));
         updateCatalogSummary(0);
         return;
     }
@@ -844,7 +844,7 @@ function initConnectionStatus() {
 
 function initWhatsAppLinks() {
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('¡Hola El Titán! Quería hacer una consulta.')}`;
-    ['header-whatsapp-link', 'footer-whatsapp-link'].forEach(id => {
+    ['header-whatsapp-link', 'footer-whatsapp-link', 'hero-whatsapp-link'].forEach(id => {
         const link = document.getElementById(id);
         if (link) link.href = url;
     });

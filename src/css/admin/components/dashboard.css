@@ -36,8 +36,8 @@
 .search-input::placeholder { color: var(--color-text-soft); font-weight: 300; }
 
 .search-input:focus {
-    border-color: var(--color-gold);
-    box-shadow: 0 0 0 4px rgba(176, 137, 104, 0.14);
+    border-color: var(--color-terracotta);
+    box-shadow: 0 0 0 4px var(--color-terracotta-light);
 }
 
 .search-input::-webkit-search-decoration,
@@ -113,14 +113,14 @@
 .form-input::placeholder { color: var(--color-text-soft); font-weight: 300; }
 
 .form-input:focus {
-    border-color: var(--color-gold);
-    box-shadow: 0 0 0 4px rgba(176, 137, 104, 0.14);
+    border-color: var(--color-terracotta);
+    box-shadow: 0 0 0 4px var(--color-terracotta-light);
 }
 
 select.form-input {
     appearance: none;
     -webkit-appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b08968' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d97706' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
     background-repeat: no-repeat;
     background-position: right 14px center;
     background-size: 14px;
@@ -150,14 +150,14 @@ select.form-input {
     background: var(--color-terracotta);
     color: var(--color-cream-warm);
     border-color: var(--color-terracotta);
-    box-shadow: 0 6px 18px rgba(231, 111, 81, 0.3);
+    box-shadow: 0 6px 18px rgba(225, 29, 104, 0.2);
 }
 
 .btn-primary:hover {
-    background: var(--color-coffee);
-    border-color: var(--color-coffee);
+    background: var(--color-terracotta-dark);
+    border-color: var(--color-terracotta-dark);
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(111, 78, 55, 0.35);
+    box-shadow: 0 10px 24px rgba(225, 29, 104, 0.26);
 }
 
 .btn-primary:active { transform: translateY(0); }
@@ -176,7 +176,8 @@ select.form-input {
 
 .btn-outline:hover {
     background: var(--color-sand-soft);
-    border-color: var(--color-gold);
+    border-color: var(--color-terracotta);
+    color: var(--color-terracotta-dark);
     transform: translateY(-1px);
 }
 
@@ -187,10 +188,10 @@ select.form-input {
 }
 
 .btn-danger:hover {
-    background: #b84d32;
-    border-color: #b84d32;
+    background: #991b1b;
+    border-color: #991b1b;
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(211, 93, 64, 0.3);
+    box-shadow: 0 6px 16px rgba(153, 27, 27, 0.3);
 }
 
 .btn-sm { padding: 8px 16px; font-size: 0.78rem; letter-spacing: 0.5px; }
@@ -228,7 +229,7 @@ select.form-input {
 }
 
 .admin-header {
-    background: var(--color-cream-warm);
+    background: color-mix(in srgb, var(--color-cream) 88%, transparent);
     border-bottom: 1px solid var(--color-line);
     position: sticky;
     top: 0;
@@ -313,7 +314,7 @@ select.form-input {
 }
 
 .admin-card-header h2 i {
-    color: var(--color-gold);
+    color: var(--color-terracotta);
     font-size: 1rem;
 }
 
@@ -441,7 +442,7 @@ select.form-input {
 
 .product-admin-variants {
     font-size: 0.75rem;
-    color: var(--color-gold);
+    color: var(--color-violet);
     margin-top: 2px;
 }
 
@@ -456,7 +457,7 @@ select.form-input {
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: rgba(45, 24, 16, 0.55);
+    background: rgba(23, 16, 31, 0.55);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     display: flex;
@@ -470,7 +471,6 @@ select.form-input {
     from { opacity: 0; }
     to   { opacity: 1; }
 }
-
 .modal-content {
     background: var(--color-cream-warm);
     border-radius: var(--radius-lg);
@@ -506,7 +506,7 @@ select.form-input {
     gap: 10px;
 }
 
-.modal-header h2 i { color: var(--color-gold); }
+.modal-header h2 i { color: var(--color-terracotta); }
 
 .modal-close-btn {
     width: 36px;

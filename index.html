@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Catálogo de El Titán · Cotillón y Decoración. Elegí tus productos para fiestas y eventos y coordiná el pedido por WhatsApp.">
+    <meta name="description" content="El Titán · Cotillón y Decoración. Globos, velas, descartables y detalles para cumpleaños, eventos y fiestas. Armá tu pedido y coordiná la entrega por WhatsApp.">
     <meta name="theme-color" content="#fffbf7">
     <meta name="author" content="El Titán">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -11,15 +11,15 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="shortcut icon" href="favicon.ico">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="El Titán · Catálogo">
-    <meta property="og:description" content="Mirá el catálogo, armá tu pedido y coordiná por WhatsApp.">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:title" content="El Titán · Cotillón &amp; Decoración">
+    <meta property="og:description" content="Globos, velas, descartables y decoración para cumpleaños y fiestas. Mirá el catálogo, armá tu pedido y coordiná por WhatsApp.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80">
     <meta property="og:locale" content="es_AR">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="El Titán · Catálogo">
-    <meta name="twitter:description" content="Mirá el catálogo, armá tu pedido y coordiná por WhatsApp.">
-    <meta name="twitter:image" content="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=80">
-    <title>El Titán · Catálogo</title>
+    <meta name="twitter:title" content="El Titán · Cotillón &amp; Decoración">
+    <meta name="twitter:description" content="Globos, velas, descartables y decoración para cumpleaños y fiestas. Mirá el catálogo, armá tu pedido y coordiná por WhatsApp.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80">
+    <title>El Titán · Cotillón &amp; Decoración</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://firestore.googleapis.com">
@@ -37,12 +37,12 @@
                 <span class="brand-kind">Cotillón &amp; Decoración</span>
             </a>
             <nav class="header-actions" aria-label="Navegación principal">
-                <a class="header-link" href="#nuevos-ingresos">Novedades</a>
+                <a class="header-link" href="#nuevos-ingresos">Recién llegados</a>
                 <a class="header-link" href="#catalogo">Catálogo</a>
                 <a class="header-link" id="header-whatsapp-link" href="#" target="_blank" rel="noopener">Consultas</a>
                 <button class="cart-trigger" id="cart-trigger" type="button" aria-haspopup="dialog" aria-controls="cart-modal">
                     <span class="bag-icon" aria-hidden="true"></span>
-                    <span class="cart-trigger-label">Pedido</span>
+                    <span class="cart-trigger-label">Mi pedido</span>
                     <span class="cart-count" id="cart-count" aria-label="0 productos">0</span>
                 </button>
             </nav>
@@ -53,11 +53,14 @@
         <section class="hero" id="top" aria-labelledby="hero-title">
             <div class="hero-inner">
                 <div class="hero-copy">
-                    <h1 id="hero-title">Todo para tu fiesta, en un solo lugar</h1>
-                    <p class="hero-text">Globos, cotillón, decoración y detalles para cumpleaños, eventos y fiestas temáticas. Armá tu pedido y coordinamos la entrega por WhatsApp.</p>
+                    <p class="hero-badge">Cotillón &amp; decoración para cada festejo</p>
+                    <h1 id="hero-title">Todo para tu fiesta, <em>en un solo lugar</em></h1>
+                    <p class="hero-text">Globos, velas, descartables, guirnaldas y detalles para cumpleaños, aniversarios y eventos. Armá tu pedido desde el celular y coordinamos la entrega por WhatsApp.</p>
                     <div class="hero-actions">
                         <a class="button button--primary" href="#catalogo">Explorar catálogo</a>
+                        <a class="button button--quiet" id="hero-whatsapp-link" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
                     </div>
+                    <p class="hero-note">Retiro en Isidro Casanova o punto de encuentro a coordinar.</p>
                 </div>
                 <div class="hero-stage" id="hero-stage" aria-label="Productos destacados">
                     <div class="hero-stage-placeholder" aria-hidden="true"></div>
@@ -69,7 +72,7 @@
 
         <section class="arrivals-section section-shell" id="nuevos-ingresos" aria-labelledby="arrivals-title" hidden>
             <div class="section-heading section-heading--inline">
-                <h2 id="arrivals-title">Nuevos ingresos</h2>
+                <h2 id="arrivals-title">Recién llegados</h2>
                 <div class="arrivals-actions">
                     <div class="arrivals-nav" aria-label="Desplazar nuevos ingresos">
                         <button class="carousel-arrow" id="arrivals-prev" type="button" aria-label="Ver anteriores">
@@ -89,13 +92,13 @@
             <div class="catalog-heading">
                 <div class="section-heading">
                     <h2 id="catalog-title">Catálogo completo</h2>
-                    <p>Buscá por nombre o código, o filtrá por categoría.</p>
+                    <p>Buscá por nombre o código y filtrá por categoría: globos, velas, descartables y más para tu festejo.</p>
                 </div>
                 <div class="catalog-tools">
                     <div class="search-field">
                         <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="m21 21-4.3-4.3m2.3-5.2a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                         <label class="sr-only" for="product-search">Buscar productos</label>
-                        <input id="product-search" name="product-search" type="search" placeholder="Buscar globos, cotillón, velas..." autocomplete="off">
+                        <input id="product-search" name="product-search" type="search" placeholder="Buscar globos, velas, guirnaldas..." autocomplete="off">
                         <button id="clear-search-btn" class="clear-search" type="button" aria-label="Limpiar búsqueda" hidden>×</button>
                     </div>
                     <div class="sort-field">
@@ -118,19 +121,19 @@
 
         <section class="shopping-notes" aria-labelledby="how-to-buy-title">
             <div class="shopping-notes-inner">
-                <h2 id="how-to-buy-title">Comprá en tres pasos simples</h2>
+                <h2 id="how-to-buy-title">Tu pedido de fiesta en tres pasos</h2>
                 <div class="shopping-steps">
                     <div class="shopping-step">
                         <h3>Elegí tus productos</h3>
-                        <p>Revisá colores, variantes y precios actualizados sin apuro desde el celular o la compu.</p>
+                        <p>Mirá fotos, colores y variantes con precios siempre actualizados, desde el celular o la compu.</p>
                     </div>
                     <div class="shopping-step">
                         <h3>Armá tu pedido</h3>
-                        <p>Sumá todo a tu bolsa y elegí si preferís efectivo o transferencia y cómo retirarlo.</p>
+                        <p>Sumá globos, velas y decoración a tu pedido y elegí pago en efectivo o transferencia.</p>
                     </div>
                     <div class="shopping-step">
                         <h3>Coordiná por WhatsApp</h3>
-                        <p>Tu detalle se arma listo para enviar. Te respondemos rápido para acordar la entrega.</p>
+                        <p>Tu lista queda armada para enviar. Te contestamos al toque para acordar día, horario y forma de entrega.</p>
                     </div>
                 </div>
             </div>
@@ -141,14 +144,14 @@
         <div class="footer-inner">
             <div class="footer-brand">
                 <span class="brand-name">El Titán</span>
-                <p>Cotillón, decoración y artículos para fiestas elegidos para que tu evento brille.</p>
+                <p>Globos, velas, descartables y decoración elegidos para que tu cumpleaños o evento brille. Pedidos por WhatsApp.</p>
             </div>
             <div class="footer-meta">
                 <div class="footer-links">
                     <a id="footer-whatsapp-link" href="#" target="_blank" rel="noopener">WhatsApp</a>
                     <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
                 </div>
-                <p class="footer-small">Isidro Casanova, Buenos Aires. Atención de lunes a sábado, de 10 a 20 h.</p>
+                <p class="footer-small">Isidro Casanova, Buenos Aires. Atención de lunes a sábado, de 10 a 20 h. Pedí por WhatsApp y coordinamos tu entrega.</p>
             </div>
         </div>
     </footer>
@@ -173,7 +176,7 @@
                 </fieldset>
                 <p class="quick-view-selection" id="quick-view-selection" aria-live="polite"></p>
                 <div class="quick-view-actions">
-                    <button class="button button--primary button--full" id="quick-view-add" type="button">Agregar al pedido</button>
+                    <button class="button button--primary button--full" id="quick-view-add" type="button">Sumar al pedido</button>
                     <button class="quick-view-share" id="quick-view-share" type="button">Copiar enlace del producto</button>
                 </div>
             </div>
@@ -189,14 +192,14 @@
             <div class="cart-items" id="cart-items"></div>
             <div class="cart-options" id="cart-options">
                 <div class="field-group">
-                    <label for="delivery-method">Entrega</label>
+                    <label for="delivery-method">¿Cómo lo recibís?</label>
                     <select id="delivery-method" name="delivery-method">
                         <option value="Punto de encuentro">Punto de encuentro (a coordinar)</option>
                         <option value="Retiro por domicilio">Retiro por domicilio (Isidro Casanova)</option>
                     </select>
                 </div>
                 <div class="field-group">
-                    <label for="payment-method">Pago</label>
+                    <label for="payment-method">¿Cómo pagás?</label>
                     <select id="payment-method" name="payment-method">
                         <option value="Efectivo">Efectivo al entregar</option>
                         <option value="Transferencia">Transferencia bancaria</option>
@@ -219,7 +222,7 @@
         <div class="cart-footer">
             <button class="clear-cart" id="clear-cart-btn" type="button" hidden>Vaciar pedido</button>
             <div class="cart-total"><span>Total estimado</span><strong id="cart-total-price">$0</strong></div>
-            <button class="button whatsapp-checkout" id="checkout-btn" type="button">Continuar por WhatsApp</button>
+            <button class="button whatsapp-checkout" id="checkout-btn" type="button">Enviar pedido por WhatsApp</button>
             <p class="cart-footer-note">El mensaje queda preparado para que lo revises antes de enviarlo.</p>
         </div>
     </aside>
