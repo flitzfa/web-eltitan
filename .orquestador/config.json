@@ -1,0 +1,8 @@
+{
+  "selector_composer": "[data-testid=\"composer-editor\"]:visible",
+  "selector_chat": ".messages-timeline-scroll",
+  "rx_nuevo": "^Create new thread in web-eltitan\\b",
+  "rx_enviar": "^Submit message$",
+  "tecla_enviar": "Enter",
+  "cdp_url": "http://127.0.0.1:9223"
+}
