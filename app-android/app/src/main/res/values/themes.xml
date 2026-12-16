@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tema base de El Titán: fondo marfil cálido, sin barra de acción (todo lo pinta Compose) -->
+    <style name="Theme.MyApplication" parent="android:Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowBackground">@color/eltitan_ivory</item>
+        <item name="android:statusBarColor">@color/eltitan_ivory</item>
+        <item name="android:navigationBarColor">@color/eltitan_ivory</item>
+    </style>
+</resources>

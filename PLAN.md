@@ -34,7 +34,7 @@
   - Terminado cuando: `npm run build` pasa (generando `dist/index.html` y `dist/admin.html`) y el panel carga limpio.
 
 ### Parte 2: App Android de gestión (`app-android/`)
-- [ ] **Etapa 5 — Base del proyecto Android y rebranding**
+- [x] **Etapa 5 — Base del proyecto Android y rebranding**
   - Tarea: portar la estructura de `maquillajes-luana` a `app-android/` cambiando `applicationId` (`com.eltitan.admin`), nombre de app ("El Titán Admin"), tema/colores con la paleta de El Titán, strings y `.env.example` (sin hardcodear datos de Luana).
   - Terminado cuando: `.\gradlew.bat assembleDebug` en `app-android/` compila sin errores (o se verifica sintaxis/Gradle si falta SDK).
 - [ ] **Etapa 6 — Integración Firebase, GitHub Images y Ventas/WhatsApp**
@@ -47,3 +47,4 @@
 - **Etapa 2 (aprobada):** Nueva identidad visual de El Titán (`#fffbf7`, `#e11d68`, `#d97706`, `#7c3aed`, `#1f1a24`) aplicada a catálogo y panel admin, hero con confeti en CSS puro, microcopy de cotillón y decoración, 0 menciones a Luana/cosmética, 0 mojibake, `npm run build` OK (304ms).
 - **Etapa 3 (aprobada):** Modo demo automático sin `.env` (`src/js/demo-catalog.js`, 7 productos de cotillón con SVGs propios y banner de vista previa), carrito con `eltitan_cart_v1`, mensaje WhatsApp de El Titán con fallback copiable si falta `VITE_WHATSAPP_NUMBER`. 0 menciones a Luana/cosmética, 0 mojibake, `npm run build` OK (366ms).
 - **Etapa 4 (aprobada):** Panel admin pulido para cotillón/decoración (`admin.html`, `src/js/admin/*`, `dashboard.css`), fix de `waitForFirebase()` sin `.env`, validaciones y aviso claro de `config/github`, más `README.md` completo. 0 menciones a Luana/cosmética, 0 mojibake, `npm run build` OK (373ms). Parte 1 (Web) cerrada.
+- **Etapa 5 (aprobada):** Proyecto Android portado a `app-android/` (62 archivos limpios), paquete `com.eltitan.admin`, `app_name = El Titán Admin`, paleta de El Titán, credenciales movidas a `.env`/`BuildConfig`, 0 menciones a Luana/cosmética. `.\gradlew.bat assembleDebug` BUILD SUCCESSFUL (`app-debug.apk` generado). Queda resolver classpath de `testDebugUnitTest` en Etapa 6.

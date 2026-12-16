@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- El Titán: globo de fiesta con degradé coral → dorado → violeta y un corbatín coral.
+         Mismos colores de marca que la web (#E11D68 · #D97706 · #7C3AED). -->
+    <path
+        android:pathData="M54,27 C70,27 82,39 82,55 C82,71 70,83 54,83 C38,83 26,71 26,55 C26,39 38,27 54,27 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="82"
+                android:endY="83"
+                android:startX="26"
+                android:startY="27"
+                android:type="linear">
+                <item
+                    android:color="#FFE11D68"
+                    android:offset="0.0" />
+                <item
+                    android:color="#FFD97706"
+                    android:offset="0.5" />
+                <item
+                    android:color="#FF7C3AED"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Brillo del globo -->
+    <path
+        android:fillColor="#4DFFFFFF"
+        android:pathData="M43,37 C48,32 57,31 62,34 C57,36 48,40 43,37 Z" />
+    <!-- Nudo del globo -->
+    <path
+        android:fillColor="#FFBE1256"
+        android:pathData="M50,82 L58,82 L62,89 L46,89 Z" />
+    <!-- Corbatín / moño de fiesta -->
+    <path
+        android:fillColor="#FFD97706"
+        android:pathData="M54,88 L40,82 L40,94 Z" />
+    <path
+        android:fillColor="#FF7C3AED"
+        android:pathData="M54,88 L68,82 L68,94 Z" />
+    <path
+        android:fillColor="#FF1F1A24"
+        android:pathData="M52,86 L56,86 L56,92 L52,92 Z" />
+</vector>
