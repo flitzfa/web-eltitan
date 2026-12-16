@@ -51,24 +51,51 @@
 
     <main>
         <section class="hero" id="top" aria-labelledby="hero-title">
-            <svg class="hero-art" aria-hidden="true" viewBox="0 0 420 420" fill="none">
-                <circle cx="310" cy="110" r="96" fill="url(#titanSun)" opacity="0.92"/>
-                <circle cx="176" cy="238" r="56" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
-                <path d="M110 72L122 104L154 116L122 128L110 160L98 128L66 116L98 104L110 72Z" fill="#F59E0B" opacity="0.88"/>
-                <path d="M358 264L365 282L383 289L365 296L358 314L351 296L333 289L351 282L358 264Z" fill="#60A5FA" opacity="0.9"/>
-                <path d="M214 68C242 96 254 134 236 176C222 208 242 246 286 266" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 12"/>
+            <svg class="hero-art" aria-hidden="true" viewBox="0 0 460 440" fill="none">
                 <defs>
-                    <radialGradient id="titanSun" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(284 82) rotate(48) scale(140)">
+                    <radialGradient id="balloonGold" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(278 96) rotate(48) scale(136)">
+                        <stop stop-color="#FEF08A"/>
+                        <stop offset="0.48" stop-color="#F59E0B"/>
+                        <stop offset="1" stop-color="#C2410C"/>
+                    </radialGradient>
+                    <radialGradient id="balloonSky" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(158 148) rotate(52) scale(114)">
+                        <stop stop-color="#BAE6FD"/>
+                        <stop offset="0.52" stop-color="#38BDF8"/>
+                        <stop offset="1" stop-color="#1D4ED8"/>
+                    </radialGradient>
+                    <radialGradient id="balloonWarm" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(350 226) rotate(45) scale(86)">
                         <stop stop-color="#FDE68A"/>
-                        <stop offset="0.55" stop-color="#F59E0B"/>
+                        <stop offset="0.55" stop-color="#FB923C"/>
                         <stop offset="1" stop-color="#EA580C"/>
                     </radialGradient>
                 </defs>
+                <!-- Curled party ribbons -->
+                <path d="M174 268C164 304 192 326 176 364C166 388 184 406 196 420" stroke="rgba(255,255,255,0.34)" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M294 234C306 276 274 306 290 352C300 380 284 404 272 422" stroke="rgba(254,240,138,0.48)" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M362 318C354 348 376 370 364 404" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round"/>
+                <!-- Sky-blue balloon (back-left) -->
+                <ellipse cx="174" cy="184" rx="64" ry="76" transform="rotate(-10 174 184)" fill="url(#balloonSky)" opacity="0.92"/>
+                <ellipse cx="152" cy="154" rx="14" ry="26" transform="rotate(-24 152 154)" fill="rgba(255,255,255,0.34)"/>
+                <path d="M168 260L180 260L174 270Z" fill="#2563EB"/>
+                <!-- Marigold hero balloon (front-center) -->
+                <ellipse cx="294" cy="138" rx="76" ry="90" transform="rotate(6 294 138)" fill="url(#balloonGold)"/>
+                <ellipse cx="268" cy="102" rx="16" ry="30" transform="rotate(-18 268 102)" fill="rgba(255,255,255,0.42)"/>
+                <path d="M286 227L300 227L293 238Z" fill="#D97706"/>
+                <!-- Tangerine accent balloon (right) -->
+                <ellipse cx="364" cy="252" rx="48" ry="58" transform="rotate(14 364 252)" fill="url(#balloonWarm)" opacity="0.95"/>
+                <ellipse cx="348" cy="230" rx="10" ry="18" transform="rotate(-12 348 230)" fill="rgba(255,255,255,0.38)"/>
+                <path d="M356 309L368 311L361 320Z" fill="#EA580C"/>
+                <!-- Crisp geometric sparkles -->
+                <path d="M96 86L106 112L132 122L106 132L96 158L86 132L60 122L86 112L96 86Z" fill="#FDE047" opacity="0.92"/>
+                <path d="M412 118L418 134L434 140L418 146L412 162L406 146L390 140L406 134L412 118Z" fill="#7DD3FC" opacity="0.9"/>
+                <path d="M232 308L237 320L249 325L237 330L232 342L227 330L215 325L227 320L232 308Z" fill="#FDE68A" opacity="0.82"/>
+                <circle cx="114" cy="294" r="6" fill="#F59E0B" opacity="0.8"/>
+                <circle cx="394" cy="68" r="5" fill="#FFFFFF" opacity="0.55"/>
             </svg>
             <div class="hero-inner">
                 <div class="hero-copy">
                     <h1 id="hero-title">Todo para armar tu fiesta</h1>
-                    <p class="hero-text">Globos, velas, guirnaldas y adornos para fiestas en Isidro Casanova. Elegí lo que necesitás y coordinamos tu pedido por WhatsApp.</p>
+                    <p class="hero-text">Globos, velas, guirnaldas y adornos para cada festejo. Armá tu pedido acá y coordinamos entrega o retiro por WhatsApp.</p>
                     <div class="hero-actions">
                         <a class="button button--sun" href="#catalogo">Ver catálogo</a>
                     </div>
@@ -170,7 +197,7 @@
                     <a id="footer-whatsapp-link" href="#" target="_blank" rel="noopener">WhatsApp</a>
                     <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
                 </div>
-                <p class="footer-small">Isidro Casanova, Buenos Aires. Atención de lunes a sábado, de 10 a 20 h. Pedí por WhatsApp y coordinamos tu entrega.</p>
+                <p class="footer-small">Atención de lunes a sábado, de 10 a 20 h. Envíos, punto de encuentro y retiro a coordinar por WhatsApp.</p>
             </div>
         </div>
     </footer>
@@ -213,8 +240,8 @@
                 <div class="field-group">
                     <label for="delivery-method">¿Cómo lo recibís?</label>
                     <select id="delivery-method" name="delivery-method">
-                        <option value="Punto de encuentro">Punto de encuentro (a coordinar)</option>
-                        <option value="Retiro por domicilio">Retiro por domicilio (Isidro Casanova)</option>
+                        <option value="Envío o punto de encuentro">Envío o punto de encuentro (a coordinar)</option>
+                        <option value="Retiro a coordinar">Retiro a coordinar</option>
                     </select>
                 </div>
                 <div class="field-group">
