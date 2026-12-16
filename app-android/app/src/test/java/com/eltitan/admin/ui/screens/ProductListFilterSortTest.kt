@@ -12,34 +12,34 @@ class ProductListFilterSortTest {
         Product(
             id = "1",
             name = "Set de Globos Metalizados",
-            category = "labios",
+            category = "Decoración",
             price = 5000.0,
             image = "https://example.com/1.jpg",
-            variants = listOf("Variante 01", "Fucsia"),
+            variants = listOf("Variante 01", "Dorado"),
             sku = "ET-001",
             createdAt = 100L,
             paused = false
         ),
         Product(
             id = "2",
-            name = "Base Líquida",
-            category = "rostro",
+            name = "Banderín Triángulos",
+            category = "Cotillón",
             price = 12000.0,
             image = "",
-            variants = listOf("Claro", "Medio"),
+            variants = listOf("Metalizado", "Matte"),
             sku = "ET-009",
             createdAt = 300L,
             paused = true,
-            outOfStockVariants = listOf("Medio")
+            outOfStockVariants = listOf("Matte")
         ),
         Product(
             id = "3",
-            name = "Delineador Negro",
-            category = "ojos",
+            name = "Guirnalda Feliz Cumpleaños",
+            category = "Decoración",
             price = 3500.0,
             image = "https://example.com/3.jpg",
             variants = emptyList(),
-            sku = "DL-05",
+            sku = "CN-05",
             createdAt = 200L,
             paused = false
         )
@@ -47,11 +47,15 @@ class ProductListFilterSortTest {
 
     @Test
     fun searchMatchesSkuAndVariantAccentsIgnored() {
-        val bySku = filterAndSortProducts(sampleProducts, "Todos", "art99", ProductSortOption.NEWEST)
+        val bySku = filterAndSortProducts(sampleProducts, "Todos", "et-009", ProductSortOption.NEWEST)
         assertEquals(listOf("2"), bySku.map { it.id })
 
-        val byVariant = filterAndSortProducts(sampleProducts, "Todos", "pasion", ProductSortOption.NEWEST)
-        assertEquals(listOf("1"), byVariant.map { it.id })
+        val byVariant = filterAndSortProducts(sampleProducts, "Todos", "metalizado", ProductSortOption.NEWEST)
+        assertEquals(listOf("2", "1").sorted(), byVariant.map { it.id }.sorted())
+
+        // Sin importar mayúsculas ni tildes: "cumpleanos" encuentra "Cumpleaños".
+        val byName = filterAndSortProducts(sampleProducts, "Todos", "cumpleanos", ProductSortOption.NEWEST)
+        assertEquals(listOf("3"), byName.map { it.id })
     }
 
     @Test
@@ -84,12 +88,12 @@ class ProductListFilterSortTest {
 
     @Test
     fun productFromMapIsBackwardCompatibleAndPreservesStockFields() {
-        val legacy = Product.fromMap("legacy", mapOf("name" to "Banderín Triángulos", "price" to 4000))
+        val legacy = Product.fromMap("legacy", mapOf("name" to "Glitter Dorado", "price" to 4000))
         assertFalse(legacy.paused)
         assertTrue(legacy.outOfStockVariants.isEmpty())
 
         val roundtrip = Product.fromMap("2", sampleProducts[1].toMap())
         assertTrue(roundtrip.paused)
-        assertEquals(listOf("Medio"), roundtrip.outOfStockVariants)
+        assertEquals(listOf("Matte"), roundtrip.outOfStockVariants)
     }
 }

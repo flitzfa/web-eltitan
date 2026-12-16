@@ -37,7 +37,7 @@
 - [x] **Etapa 5 — Base del proyecto Android y rebranding**
   - Tarea: portar la estructura de `maquillajes-luana` a `app-android/` cambiando `applicationId` (`com.eltitan.admin`), nombre de app ("El Titán Admin"), tema/colores con la paleta de El Titán, strings y `.env.example` (sin hardcodear datos de Luana).
   - Terminado cuando: `.\gradlew.bat assembleDebug` en `app-android/` compila sin errores (o se verifica sintaxis/Gradle si falta SDK).
-- [ ] **Etapa 6 — Integración Firebase, GitHub Images y Ventas/WhatsApp**
+- [x] **Etapa 6 — Integración Firebase, GitHub Images y Ventas/WhatsApp**
   - Tarea: adaptar `FirebaseConfigManager`, `GitHubImageStore` (repo configurable para El Titán), `WhatsAppOrderParser` (formato de pedido de El Titán) y `AppUpdater`.
   - Terminado cuando: compilación y tests unitarios pasan sin referencias a Luana.
 
@@ -48,3 +48,4 @@
 - **Etapa 3 (aprobada):** Modo demo automático sin `.env` (`src/js/demo-catalog.js`, 7 productos de cotillón con SVGs propios y banner de vista previa), carrito con `eltitan_cart_v1`, mensaje WhatsApp de El Titán con fallback copiable si falta `VITE_WHATSAPP_NUMBER`. 0 menciones a Luana/cosmética, 0 mojibake, `npm run build` OK (366ms).
 - **Etapa 4 (aprobada):** Panel admin pulido para cotillón/decoración (`admin.html`, `src/js/admin/*`, `dashboard.css`), fix de `waitForFirebase()` sin `.env`, validaciones y aviso claro de `config/github`, más `README.md` completo. 0 menciones a Luana/cosmética, 0 mojibake, `npm run build` OK (373ms). Parte 1 (Web) cerrada.
 - **Etapa 5 (aprobada):** Proyecto Android portado a `app-android/` (62 archivos limpios), paquete `com.eltitan.admin`, `app_name = El Titán Admin`, paleta de El Titán, credenciales movidas a `.env`/`BuildConfig`, 0 menciones a Luana/cosmética. `.\gradlew.bat assembleDebug` BUILD SUCCESSFUL (`app-debug.apk` generado). Queda resolver classpath de `testDebugUnitTest` en Etapa 6.
+- **Etapa 6 (aprobada — cierre del plan):** `FirebaseConfigManager`, `GitHubImageStore`, `AppUpdater` y `WhatsAppOrderParser` alineados a El Titán (formato exacto de `src/js/cart.js`, repos configurables por `.env`/`BuildConfig`), script `app-android/scripts/test-unitarios.ps1` para correr `testDebugUnitTest` en ruta ASCII sin el bug de `@argfile` en `Páginas`, y `app-android/README.md`. *(Nota: DeepAI se cortó por saturación en el último ajuste del regex; el orquestador cerró el fix de grupos en `WhatsAppOrderParser.kt`, el cableado de `BuildConfig` en `GitHubImageStore.kt`/`AppUpdater.kt` y `app-android/README.md`.)* `assembleDebug` OK + `testDebugUnitTest` OK + 0 menciones a Luana/cosmética.

@@ -23,10 +23,9 @@ import java.io.File
  * Funciona mientras cada APK se firme con la misma clave y suba el versionCode.
  */
 object AppUpdater {
-    // "latest/download" siempre apunta al Release más nuevo del repo de El Titán.
-    // (La publicación automática del APK se define en la Etapa 6.)
-    private const val MANIFEST_URL =
-        "https://github.com/flitzfa/web-eltitan/releases/latest/download/version.json"
+    private val UPDATE_REPO: String = BuildConfig.APP_UPDATE_REPO.trim().ifBlank { "flitzfa/web-eltitan" }
+    private val MANIFEST_URL: String = "https://github.com/$UPDATE_REPO/releases/latest/download/version.json"
+    private const val APK_FILENAME = "ElTitan-Admin.apk"
     private const val ACTION_INSTALL_STATUS = "com.eltitan.admin.UPDATE_INSTALL_STATUS"
 
     private val client = OkHttpClient()
@@ -51,7 +50,7 @@ object AppUpdater {
 
     suspend fun download(context: Context, update: Update, onProgress: (Float) -> Unit): File =
         withContext(Dispatchers.IO) {
-            val file = File(context.cacheDir, "update.apk")
+            val file = File(context.cacheDir, APK_FILENAME)
             client.newCall(Request.Builder().url(update.apkUrl).build()).execute().use { response ->
                 if (!response.isSuccessful) error("Error de descarga (HTTP ${response.code})")
                 val body = response.body!!

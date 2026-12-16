@@ -6,6 +6,19 @@ plugins {
   alias(libs.plugins.secrets)
 }
 
+/** Lee un .env (pares CLAVE=valor, se ignoran comentarios y comillas) sin depender de librerías. */
+fun readEnvFile(file: File): Map<String, String> {
+  if (!file.isFile) return emptyMap()
+  return file.readLines()
+    .map { it.trim() }
+    .filter { it.isNotEmpty() && !it.startsWith("#") && it.contains("=") }
+    .associate { line ->
+      val key = line.substringBefore("=").trim()
+      val value = line.substringAfter("=").trim().trim('"', '\'')
+      key to value
+    }
+}
+
 android {
   namespace = "com.eltitan.admin"
   compileSdk { version = release(36) { minorApiLevel = 1 } }
@@ -19,14 +32,31 @@ android {
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-    // Usuario admin del panel: se toma de .env cuando está cargado (Etapa 6 completa el resto
-    // de las credenciales). Queda vacío por defecto para no versionar secretos.
-    fun envValue(name: String): String =
-      (System.getenv(name)
-        ?: (if (project.hasProperty(name)) project.property(name).toString() else ""))
-        .trim()
-    buildConfigField("String", "ADMIN_EMAIL", "\"${envValue("ELTITAN_ADMIN_EMAIL")}\"")
-    buildConfigField("String", "ADMIN_PASSWORD", "\"${envValue("ELTITAN_ADMIN_PASSWORD")}\"")
+    // ---------------------------------------------------------------------------------
+    // Config de El Titán: mismas claves que la web (.env / .env.example).
+    // Prioridad: variable de entorno > .env > .env.example (placeholders) > "".
+    // El plugin `secrets` ya genera FIREBASE_* desde .env; acá se declaran una sola vez
+    // con nombres estables (sin el prefijo VITE_) y se agregan el resto de las claves.
+    // ---------------------------------------------------------------------------------
+    val envFile = readEnvFile(rootProject.file(".env"))
+    val exampleFile = readEnvFile(rootProject.file(".env.example"))
+    fun setting(name: String): String =
+      (System.getenv(name) ?: envFile[name] ?: exampleFile[name] ?: "").trim()
+
+    buildConfigField("String", "FIREBASE_API_KEY", "\"${setting("VITE_FIREBASE_API_KEY")}\"")
+    buildConfigField("String", "FIREBASE_AUTH_DOMAIN", "\"${setting("VITE_FIREBASE_AUTH_DOMAIN")}\"")
+    buildConfigField("String", "FIREBASE_PROJECT_ID", "\"${setting("VITE_FIREBASE_PROJECT_ID")}\"")
+    buildConfigField("String", "FIREBASE_STORAGE_BUCKET", "\"${setting("VITE_FIREBASE_STORAGE_BUCKET")}\"")
+    buildConfigField("String", "FIREBASE_GCM_SENDER_ID", "\"${setting("VITE_FIREBASE_MESSAGING_SENDER_ID")}\"")
+    buildConfigField("String", "FIREBASE_APP_ID", "\"${setting("VITE_FIREBASE_APP_ID")}\"")
+
+    buildConfigField("String", "ADMIN_EMAIL", "\"${setting("ELTITAN_ADMIN_EMAIL")}\"")
+    buildConfigField("String", "ADMIN_PASSWORD", "\"${setting("ELTITAN_ADMIN_PASSWORD")}\"")
+
+    buildConfigField("String", "GITHUB_IMAGES_REPO", "\"${setting("GITHUB_IMAGES_REPO").ifBlank { setting("VITE_GITHUB_IMAGES_REPO") }}\"")
+    buildConfigField("String", "GITHUB_IMAGES_BRANCH", "\"${setting("GITHUB_IMAGES_BRANCH").ifBlank { setting("VITE_GITHUB_IMAGES_BRANCH") }}\"")
+
+    buildConfigField("String", "APP_UPDATE_REPO", "\"${setting("APP_UPDATE_REPO").ifBlank { setting("ELTITAN_UPDATES_REPO") }}\"")
   }
 
   signingConfigs {
@@ -69,15 +99,18 @@ android {
   testOptions { unitTests { isIncludeAndroidResources = true } }
 }
 
-// El compilador Kotlin nuevo (built_in_kotlinc) deja las clases de los tests en
-// build/intermediates/built_in_kotlinc/debugUnitTest/.../classes y el runner de
-// JUnit no las encontraba (ClassNotFoundException). Se suma esa carpeta al classpath.
-tasks.withType<Test>().configureEach {
-  val testClassesDir = file("build/intermediates/built_in_kotlinc/debugUnitTest/compileDebugUnitTestKotlin/classes")
-  doFirst {
-    classpath += files(testClassesDir)
-  }
-}
+// ---------------------------------------------------------------------------------------------
+// Arreglo del ClassNotFoundException de `testDebugUnitTest` (diagnosticado en la Etapa 5).
+//
+// Causa: la ruta del proyecto lleva "Páginas" (con tilde). Gradle le escribe al proceso de los
+// tests el classpath en un @argfile y ahí la tilde queda mal codificada ("PÃ¡ginas"), así que el
+// runner busca las clases en una carpeta que no existe. Es una limitación de Gradle en Windows.
+//
+// Solución: el script `scripts\test-unitarios.ps1` copia el proyecto a una ruta 100% ASCII
+// (%USERPROFILE%\.eltitan-admin\workdir) y corre ahí `testDebugUnitTest`. La ruta original del
+// proyecto (sincronizada por OneDrive) no se toca y no queda nada dentro del repo.
+// ---------------------------------------------------------------------------------------------
+
 
 // Configure the Secrets Gradle Plugin to use .env and .env.example files
 // to match the convention used in Web projects.

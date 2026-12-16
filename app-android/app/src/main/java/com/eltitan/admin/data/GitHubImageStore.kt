@@ -2,6 +2,7 @@ package com.eltitan.admin.data
 
 import android.util.Base64
 import android.util.Log
+import com.eltitan.admin.BuildConfig
 import com.google.android.gms.tasks.Tasks
 import com.google.firebase.firestore.FirebaseFirestore
 import okhttp3.MediaType.Companion.toMediaType
@@ -17,8 +18,16 @@ import java.util.concurrent.TimeUnit
  * El token (solo permiso de escritura en ese repo) vive en Firestore config/github y solo lo leen los admins.
  */
 object GitHubImageStore {
-    private const val REPO = "flitzfa/eltitan-imagenes"
-    const val PAGES_BASE = "https://flitzfa.github.io/eltitan-imagenes/"
+    private val REPO: String = BuildConfig.GITHUB_IMAGES_REPO.trim().ifBlank { "flitzfa/eltitan-imagenes" }
+    private val BRANCH: String = BuildConfig.GITHUB_IMAGES_BRANCH.trim().ifBlank { "main" }
+    val PAGES_BASE: String = run {
+        val parts = REPO.split("/")
+        if (parts.size == 2 && parts[0].isNotBlank() && parts[1].isNotBlank()) {
+            "https://${parts[0]}.github.io/${parts[1]}/"
+        } else {
+            "https://flitzfa.github.io/eltitan-imagenes/"
+        }
+    }
     private const val LEGACY_HOST = "i.ibb.co"
 
     private val client = OkHttpClient.Builder().readTimeout(60, TimeUnit.SECONDS).build()
@@ -39,6 +48,7 @@ object GitHubImageStore {
         val body = JSONObject()
             .put("message", "Foto $path")
             .put("content", Base64.encodeToString(bytes, Base64.NO_WRAP))
+            .put("branch", BRANCH)
             .toString()
             .toRequestBody("application/json".toMediaType())
         repeat(4) { attempt ->
