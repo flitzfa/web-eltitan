@@ -34,7 +34,7 @@ python .orquestador/puente.py leer                                    # ver el f
 
 - Para `pedir` y `esperar`, ejecutá `run_command` dejando que corra en segundo plano (`WaitMsBeforeAsync: 5000`, `NotificationTimeoutSeconds: 600`) y **esperá la notificación automática sin hacer polling**.
 - Código de salida **2** = DeepAI sigue trabajando: volvé a correr `esperar` (hasta ~30 min por orden). Si pasa más que eso, revisá con `leer` si se trabó esperando una aprobación o pregunta, y respondele con `pedir`.
-- Si `estado` dice que no se puede conectar: pedile a Fabri que corra `.orquestador\abrir-deepai.ps1` y abra esta carpeta en DeepAI Code.
+- Si `estado` dice que no se puede conectar (por ejemplo, si DeepAI Code 0.3.60+ deshabilitó `--remote-debugging-port`): usá **modo semi-automático**. Escribí la orden en `.orquestador/ordenes/etapa-N.md` y decile a Fabri que abra un chat nuevo en DeepAI Code y le mande: `Leé .orquestador/ordenes/etapa-N.md y ejecutá la tarea al pie de la letra.` Cuando Fabri te avise que terminó, seguís el ciclo normal (verificación con `git diff` + build/tests + commit).
 
 ## Cómo escribir una orden (`.orquestador/ordenes/etapa-N.md`)
 
