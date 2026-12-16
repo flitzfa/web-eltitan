@@ -13,6 +13,28 @@ const catName = $("cat-name");
 const catIcon = $("cat-icon");
 const categoriesList = $("categories-list");
 
+// Escapado mínimo: las categorías se cargan desde el panel (texto libre).
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+}
+
+// Aviso visible arriba del panel (además del texto en la lista).
+function showAdminMessage(text) {
+    const region = $("admin-message");
+    if (!region) {
+        alert(text);
+        return;
+    }
+    region.textContent = text;
+    region.hidden = false;
+    clearTimeout(showAdminMessage.timer);
+    showAdminMessage.timer = setTimeout(() => { region.hidden = true; }, 9000);
+}
+
+const DB_MISSING_MESSAGE = "Firebase no está configurado. Copiá .env.example a .env y cargá las variables VITE_FIREBASE_*.";
+
 // ============================================================
 //   LISTENER EN TIEMPO REAL
 // ============================================================
@@ -20,7 +42,7 @@ const categoriesList = $("categories-list");
 function listenCategories() {
     const db = getDb();
     if (!db) {
-        categoriesList.innerHTML = '<p class="empty-state">Firebase no está configurado. Cargá las variables VITE_FIREBASE_* en .env.</p>';
+        categoriesList.innerHTML = `<p class="empty-state">${escapeHtml(DB_MISSING_MESSAGE)}</p>`;
         return;
     }
     db.collection("categories").onSnapshot((snapshot) => {
@@ -46,15 +68,15 @@ function listenCategories() {
 
 function renderCategories() {
     if (categoriesCache.length === 0) {
-        categoriesList.innerHTML = '<p class="empty-state">No hay categorías todavía. Creá la primera ☝️</p>';
+        categoriesList.innerHTML = '<p class="empty-state">Todavía no hay categorías. Empezá con "Globos" 🎈, "Decoración" 🎉 o "Velas" 🕯️.</p>';
         return;
     }
 
     categoriesList.innerHTML = categoriesCache.map((cat) => `
         <div class="category-item">
-            <span class="category-icon">${cat.icon}</span>
-            <span class="category-name">${cat.name}</span>
-            <button class="btn-icon btn-icon--danger" onclick="deleteCategory('${cat.id}')" title="Eliminar categoría">
+            <span class="category-icon">${escapeHtml(cat.icon)}</span>
+            <span class="category-name">${escapeHtml(cat.name)}</span>
+            <button class="btn-icon btn-icon--danger" onclick="deleteCategory('${escapeHtml(cat.id)}')" title="Eliminar categoría">
                 <i class="fa-solid fa-trash-can"></i>
             </button>
         </div>
@@ -103,11 +125,21 @@ categoryForm.addEventListener("submit", async (e) => {
     const name = catName.value.trim();
     const icon = catIcon.value.trim() || "✨";
 
-    if (!name) return;
+    if (!name) {
+        alert("Poné el nombre de la categoría (ej: Globos).");
+        catName.focus();
+        return;
+    }
+
+    if (categoriesCache.some((cat) => cat.name.toLowerCase() === name.toLowerCase())) {
+        alert(`La categoría "${name}" ya existe.`);
+        catName.focus();
+        return;
+    }
 
     const db = getDb();
     if (!db) {
-        alert("Firebase no está configurado. Cargá las variables VITE_FIREBASE_* en .env.");
+        alert(DB_MISSING_MESSAGE);
         return;
     }
 
@@ -116,7 +148,7 @@ categoryForm.addEventListener("submit", async (e) => {
         categoryForm.reset();
     } catch (err) {
         console.error("Error al crear categoría:", err);
-        alert("Error al crear la categoría.");
+        alert("No se pudo crear la categoría. Revisá tu sesión y las reglas de Firestore.");
     }
 });
 

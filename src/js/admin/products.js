@@ -6,20 +6,49 @@ import { categoriesCache } from './categories.js';
 
 // ---------- TOKEN DE GITHUB (fotos) ----------
 // Las fotos se guardan en el repo público configurado por VITE_GITHUB_IMAGES_REPO
-// (por defecto flitzfa/eltitan-imagenes) y se sirven con GitHub Pages.
+// (por defecto flitzfa/eltitan-imagenes) y se sirven con GitHub Pages
+// (GITHUB_IMAGES_PAGES_BASE, se arma solo desde ese repo, no hay rutas hardcodeadas).
 // El token (solo escritura en ese repo) vive en Firestore config/github, campo "token", y las reglas
 // solo dejan leerlo a los admins, así no queda público dentro del JS publicado.
 const IMAGE_REPO = GITHUB_IMAGES_REPO;
 const IMAGE_PAGES_BASE = GITHUB_IMAGES_PAGES_BASE;
+const GITHUB_TOKEN_MISSING_MESSAGE =
+    `Falta el token de GitHub para subir las fotos. Cargalo en Firestore en config/github con el campo token (repo de imágenes: ${IMAGE_REPO}).`;
 let githubToken = null;
 async function getGithubToken() {
     const db = getDb();
     if (!githubToken && db) {
-        const snap = await db.collection("config").doc("github").get();
-        githubToken = snap.data()?.token || null;
+        try {
+            const snap = await db.collection("config").doc("github").get();
+            githubToken = snap.data()?.token || null;
+        } catch (err) {
+            console.error(GITHUB_TOKEN_MISSING_MESSAGE, err);
+            githubToken = null;
+        }
     }
     return githubToken;
 }
+
+// Aviso visible en el panel (no solo en consola) cuando falta config/github.
+function showAdminMessage(text) {
+    const region = document.getElementById("admin-message");
+    if (!region) {
+        alert(text);
+        return;
+    }
+    region.textContent = text;
+    region.hidden = false;
+    clearTimeout(showAdminMessage.timer);
+    showAdminMessage.timer = setTimeout(() => { region.hidden = true; }, 9000);
+}
+
+// Escapado mínimo para pintar nombres de productos/variantes con innerHTML.
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+}
+const escapeAttribute = escapeHtml;
 
 // ---------- ESTADO GLOBAL ----------
 let productsCache = [];
@@ -124,17 +153,17 @@ function renderProducts() {
             <div class="product-admin-card">
                 <div class="product-admin-img">
                     ${p.image
-                        ? `<img src="${p.image}" alt="${p.name}" loading="lazy">`
+                        ? `<img src="${escapeAttribute(p.image)}" alt="${escapeAttribute(p.name)}" loading="lazy">`
                         : `<div class="product-admin-img-placeholder"><i class="fa-solid fa-image"></i></div>`
                     }
                 </div>
                 <div class="product-admin-info">
-                    <h3 class="product-admin-name">${p.name}</h3>
+                    <h3 class="product-admin-name">${escapeHtml(p.name)}</h3>
                     <p class="product-admin-meta">
-                        <span>${catIconStr} ${p.category}</span>
+                        <span>${escapeHtml(catIconStr)} ${escapeHtml(p.category)}</span>
                         <span class="product-admin-price">$${p.price.toLocaleString('es-AR')}</span>
                     </p>
-                    <p class="product-admin-variants">${variantCount} variante${variantCount !== 1 ? 's' : ''}${p.paused ? ' · <strong style="color:#c62828;">Pausado</strong>' : ''}</p>
+                    <p class="product-admin-variants">${variantCount} variante${variantCount !== 1 ? 's' : ''}${p.sku ? ' · Ref: ' + escapeHtml(p.sku) : ''}${p.paused ? ' · <strong style="color:#c62828;">Pausado</strong>' : ''}</p>
                 </div>
                 <div class="product-admin-actions">
                     <button class="btn btn-sm btn-outline" onclick="editProduct('${p.id}')">
@@ -249,34 +278,34 @@ productImageRemove.addEventListener("click", () => {
 
 function renderVariants() {
     if (variantsList.length === 0) {
-        variantsContainer.innerHTML = '<p class="text-muted">Sin variantes. Hacé clic en "Agregar variante"</p>';
+        variantsContainer.innerHTML = '<p class="text-muted">Sin variantes: el producto va como "Único". Podés agregar "Dorado", "Fucsia", "Kit 10", etc.</p>';
         return;
     }
 
     variantsContainer.innerHTML = variantsList.map((v, index) => `
         <div class="variant-row" data-index="${index}">
             <div class="variant-row-main">
-                <input type="text" class="form-input variant-name-input" value="${v.name}" placeholder="Nombre de la variante (ej: Color rojo)" data-index="${index}">
+                <input type="text" class="form-input variant-name-input" value="${escapeAttribute(v.name)}" placeholder="Nombre de la variante (ej: Dorado, Fucsia)" data-index="${index}">
                 <button type="button" class="btn-icon btn-icon--danger" onclick="removeVariant(${index})" title="Quitar variante">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
             <div class="variant-image-row">
-                <label class="variant-image-label">Foto para <strong>${v.name || "variante"}</strong></label>
+                <label class="variant-image-label">Foto para <strong>${escapeHtml(v.name || "esta variante")}</strong></label>
                 <div class="file-upload-wrapper file-upload-wrapper--sm">
                     <input type="file" accept="image/*" class="file-input variant-file-input" data-index="${index}" ${v.uploading ? 'disabled' : ''}>
                     <label class="file-label file-label--sm" for="">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <span>${v.imageName || "Seleccionar foto"}</span>
+                        <span>${escapeHtml(v.imageName || "Seleccionar foto")}</span>
                     </label>
                 </div>
                 ${v.imagePreview
                     ? `<div class="image-preview image-preview--sm" style="display:flex;">
-                        <img src="${v.imagePreview}" alt="Preview variante">
+                        <img src="${escapeAttribute(v.imagePreview)}" alt="Preview variante">
                        </div>`
                     : ""
                 }
-                <input type="hidden" class="variant-image-url" value="${v.imageUrl || ""}">
+                <input type="hidden" class="variant-image-url" value="${escapeAttribute(v.imageUrl || "")}">
             </div>
         </div>
     `).join("");
@@ -362,7 +391,8 @@ async function uploadImage(file) {
     try {
         const token = await getGithubToken();
         if (!token) {
-            console.error("Falta el token de GitHub en Firestore: config/github { token }");
+            console.error(GITHUB_TOKEN_MISSING_MESSAGE);
+            showAdminMessage(GITHUB_TOKEN_MISSING_MESSAGE);
             return null;
         }
         const path = `p/product-${crypto.randomUUID()}.jpg`;
@@ -398,10 +428,32 @@ productForm.addEventListener("submit", async (e) => {
     const name = productName.value.trim();
     const category = productCategory.value.toLowerCase().trim();
     const price = parseFloat(productPrice.value);
-    const image = productImageUrl.value;
 
-    if (!name || !category || isNaN(price)) {
-        alert("Completá todos los campos requeridos.");
+    // SKU opcional: si lo cargan, guardamos el código limpio (ej: ET-001).
+    const sku = productSku.value.trim();
+
+    if (!name) {
+        alert("Poné el nombre del producto (ej: Set de Globos Metalizados).");
+        productName.focus();
+        return;
+    }
+
+    if (!category) {
+        alert("Elegí una categoría (si no hay ninguna, creala primero arriba).");
+        productCategory.focus();
+        return;
+    }
+
+    if (isNaN(price) || price < 0) {
+        alert("Cargá un precio válido, sin signos ni letras (ej: 4500).");
+        productPrice.focus();
+        return;
+    }
+
+    // Cada variante necesita nombre: si cargaron foto sin nombre, no se puede asociar.
+    const variantWithoutName = variantsList.find((v) => (v.file || v.imageUrl) && !(v.name || "").trim());
+    if (variantWithoutName) {
+        alert("Hay una variante con foto pero sin nombre. Poné uno (ej: Dorado, Fucsia) o sacá esa variante.");
         return;
     }
 
@@ -421,7 +473,7 @@ productForm.addEventListener("submit", async (e) => {
             if (url) {
                 productImageUrl.value = url;
             } else {
-                throw new Error("Error al subir la imagen principal.");
+                throw new Error(GITHUB_TOKEN_MISSING_MESSAGE);
             }
         }
 
@@ -433,6 +485,9 @@ productForm.addEventListener("submit", async (e) => {
                 const url = await uploadImage(v.file);
                 if (url) {
                     v.imageUrl = url;
+                } else {
+                    // Sin token/red no seguimos: el producto quedaría con la foto vieja en Firestore.
+                    throw new Error(`${GITHUB_TOKEN_MISSING_MESSAGE} La variante "${v.name.trim()}" quedó sin subir.`);
                 }
                 // Eliminar la propiedad temporal .file
                 delete v.file;
@@ -454,11 +509,9 @@ productForm.addEventListener("submit", async (e) => {
             }
         });
 
-        // Si no hay variantes definidas, usar "Standard" como en app.js
+        // Si no hay variantes cargadas, el producto va como "Único" (así lo muestra el catálogo).
         const finalVariants = variants.length > 0 ? variants : ["Standard"];
         const finalImage = productImageUrl.value || "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&q=80&w=400";
-
-        const sku = productSku.value.trim();
 
         // Stock: si ENABLE_STOCK está activo, capturar el valor; si no, usar 999 por defecto
         let stock = 999;
@@ -493,7 +546,7 @@ productForm.addEventListener("submit", async (e) => {
         closeModal();
     } catch (err) {
         console.error("Error al guardar producto:", err);
-        alert("Error al guardar el producto en Firestore.");
+        alert(err?.message || "Error al guardar el producto en Firestore.");
         productSaveBtn.disabled = false;
         productSaveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Guardar Producto';
     }

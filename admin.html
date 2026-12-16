@@ -74,6 +74,8 @@
         </header>
 
         <main class="admin-main">
+            <!-- Avisos del panel (ej: falta el token de GitHub para las fotos) -->
+            <p id="admin-message" class="admin-message" role="status" hidden></p>
             <!-- ============================================================
                  CATEGORIES SECTION
                  ============================================================ -->
@@ -93,6 +95,7 @@
                             <i class="fa-solid fa-plus"></i> Agregar
                         </button>
                     </form>
+                    <p class="form-hint">Sugerencias: Globos 🎈 · Decoración 🎉 · Velas 🕯️ · Descartables 🥤 · Cotillón 🎊</p>
                     <div id="categories-list" class="categories-list">
                         <!-- Se llena dinámicamente -->
                     </div>
@@ -145,12 +148,12 @@
 
                 <div class="form-group">
                     <label for="product-name">Nombre del producto</label>
-                    <input type="text" id="product-name" class="form-input" placeholder="Ej: Globo Metalizado" required>
+                    <input type="text" id="product-name" class="form-input" placeholder="Ej: Set de Globos Metalizados" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="product-sku">Código / Artículo (Opcional)</label>
-                    <input type="text" id="product-sku" class="form-input" placeholder="Ej: Art12 o 12">
+                    <label for="product-sku">Código / Referencia (Opcional)</label>
+                    <input type="text" id="product-sku" class="form-input" placeholder="Ej: ET-001">
                 </div>
 
                 <div class="form-group">
@@ -159,15 +162,15 @@
                         <option value="">Seleccionar categoría...</option>
                     </select>
                 </div>
-
                 <div class="form-group">
                     <label for="product-price">Precio ($)</label>
-                    <input type="number" id="product-price" class="form-input" placeholder="0" min="0" step="0.01" required>
+                    <input type="number" id="product-price" class="form-input" placeholder="Ej: 4500" min="0" step="0.01" required>
                 </div>
 
                 <div class="form-group" id="stock-group" style="display: none;">
                     <label for="product-stock">Stock Disponible</label>
-                    <input type="number" id="product-stock" class="form-input" placeholder="Ej: 10" min="0">
+                    <input type="number" id="product-stock" class="form-input" placeholder="Ej: 15" min="0">
+                    <p class="form-hint">Solo se usa si activaste <code>VITE_ENABLE_STOCK</code> en <code>.env</code>.</p>
                 </div>
 
                 <div class="form-group">
@@ -184,6 +187,7 @@
                         <button type="button" class="image-preview-remove" id="product-image-remove">&times;</button>
                     </div>
                     <input type="hidden" id="product-image-url" value="">
+                    <p class="form-hint">La foto se sube al repo de imágenes de GitHub al guardar (necesita el token en <code>config/github</code>).</p>
                 </div>
 
                 <!-- Variants -->
@@ -194,6 +198,7 @@
                             <i class="fa-solid fa-plus"></i> Agregar variante
                         </button>
                     </div>
+                    <p class="form-hint">Opcional: "Dorado", "Fucsia", "Kit 10", "3 metros"… Cada variante puede tener su foto.</p>
                     <div id="variants-container">
                         <!-- Contenedor de variantes dinámicas -->
                     </div>

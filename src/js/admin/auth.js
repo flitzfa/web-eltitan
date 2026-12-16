@@ -1,7 +1,7 @@
 // ============================================================
 // admin/auth.js — Autenticación del panel de administración
 // ============================================================
-import { getDb, FIREBASE_CONFIG_MISSING } from '../firebase-config.js';
+import { getDb, FIREBASE_CONFIG_MISSING, initFirebaseIfReady } from '../firebase-config.js';
 import { initCategories } from './categories.js';
 import { initProducts } from './products.js';
 
@@ -9,6 +9,11 @@ import { initProducts } from './products.js';
 // en vez de romper el módulo entero. auth() sólo se crea si la app de Firebase existe:
 // llamarlo sin app tira "No Firebase App '[DEFAULT]' has been created".
 const firebaseSdk = typeof window !== 'undefined' ? window.firebase : null;
+
+// admin/main.js ya llama a signalFirebaseReady(), pero lo repetimos acá: initializeApp es
+// idempotente y así el panel muestra el aviso correcto aunque el orden de carga cambie.
+initFirebaseIfReady();
+
 const hasFirebaseApp = Boolean(firebaseSdk && firebaseSdk.apps && firebaseSdk.apps.length);
 const auth = hasFirebaseApp ? firebaseSdk.auth() : null;
 const db = getDb();
@@ -52,10 +57,12 @@ function initAdmin() {
 function showConfigError() {
     if (!loginError) return;
     loginError.textContent = FIREBASE_CONFIG_MISSING
-        ? "Firebase no está configurado. Cargá las variables VITE_FIREBASE_* en el archivo .env (mirá .env.example)."
+        ? "Firebase no está configurado todavía. Copiá .env.example a .env, cargá las variables VITE_FIREBASE_* de tu proyecto y recargá el panel (la guía completa está en el README)."
         : "No se pudo cargar el SDK de Firebase. Revisá tu conexión a internet y recargá el panel.";
     loginError.style.display = "block";
     if (loginBtn) loginBtn.disabled = true;
+    if (loginEmail) loginEmail.disabled = true;
+    if (loginPassword) loginPassword.disabled = true;
 }
 
 function getAuthErrorMessage(code) {
@@ -82,6 +89,10 @@ async function isAdmin(user) {
 
 // Sin Firebase/Auth no hay login posible: mostramos el error y no iniciamos sesión.
 function showConfigErrorState() {
+    // Si el SDK cargó pero faltan credenciales, avisamos también en consola con el detalle.
+    if (FIREBASE_CONFIG_MISSING) {
+        console.warn("[El Titán] Panel sin Firebase: revisá VITE_FIREBASE_* en el archivo .env.");
+    }
     showLogin();
     showConfigError();
 }
