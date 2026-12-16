@@ -121,7 +121,7 @@ const curtainSvg = svgImage(
     '#1f1a24'
 );
 
-// Vasos descartables pastel apilados.
+// Vasos festivos pastel apilados.
 const cupsSvg = svgImage(
     '<g>' +
     '<path d="M150 300 L250 300 L234 500 L166 500 Z" fill="#f9a8d4"/>' +
@@ -216,8 +216,8 @@ export const DEMO_PRODUCTS = [
     },
     {
         id: 'demo-vasos-pastel',
-        name: 'Vasos Descartables Pastel x20',
-        category: 'Descartables',
+        name: 'Vasos Festivos Pastel x20',
+        category: 'Cotillón',
         price: 5400,
         sku: 'ET-005',
         variants: ['Único'],
@@ -251,6 +251,6 @@ export const DEMO_CATEGORIES = [
     { id: 'demo-cat-globos', name: 'Globos', icon: '🎈' },
     { id: 'demo-cat-decoracion', name: 'Decoración', icon: '🎉' },
     { id: 'demo-cat-velas', name: 'Velas', icon: '🕯️' },
-    { id: 'demo-cat-descartables', name: 'Descartables', icon: '🥤' },
+    { id: 'demo-cat-adornos', name: 'Adornos', icon: '✨' },
     { id: 'demo-cat-cotillon', name: 'Cotillón', icon: '🎊' }
 ];
