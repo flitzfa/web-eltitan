@@ -28,7 +28,15 @@ object GitHubImageStore {
             "https://flitzfa.github.io/eltitan-imagenes/"
         }
     }
+    private val RAW_BASE: String = "https://raw.githubusercontent.com/$REPO/$BRANCH/"
     private const val LEGACY_HOST = "i.ibb.co"
+
+    /**
+     * Si la URL es de GitHub Pages y todavía no terminó de publicarse (404 recién subida),
+     * devuelve la URL directa de raw.githubusercontent.com que está disponible al instante.
+     */
+    fun fallbackRawUrl(url: String): String? =
+        if (url.startsWith(PAGES_BASE)) RAW_BASE + url.removePrefix(PAGES_BASE) else null
 
     private val client = OkHttpClient.Builder().readTimeout(60, TimeUnit.SECONDS).build()
     @Volatile private var cachedToken: String? = null

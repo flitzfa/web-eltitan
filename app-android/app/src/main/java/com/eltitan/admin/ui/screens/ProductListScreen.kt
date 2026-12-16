@@ -52,6 +52,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import coil.request.CachePolicy
 import coil.size.Precision
+import com.eltitan.admin.data.GitHubImageStore
 import com.eltitan.admin.data.Product
 import com.eltitan.admin.ui.theme.*
 import com.eltitan.admin.ui.viewmodel.ProductViewModel
@@ -553,12 +554,13 @@ fun ProductItemCard(
                 contentAlignment = Alignment.Center
             ) {
                 if (product.image.isNotBlank()) {
-                    
-                    // Recordar el ImageRequest para evitar saturar la memoria en el scroll
+                    // Si GitHub Pages todavía no terminó de publicar una foto recién subida,
+                    // cae automáticamente a raw.githubusercontent.com para mostrarla al instante.
                     val context = LocalContext.current
-                    val imageRequest = remember(product.image) {
+                    var displayUrl by remember(product.image) { mutableStateOf(product.image) }
+                    val imageRequest = remember(displayUrl) {
                         ImageRequest.Builder(context)
-                            .data(product.image)
+                            .data(displayUrl)
                             .crossfade(200)
                             .size(250)
                             .diskCachePolicy(CachePolicy.ENABLED)
@@ -571,7 +573,11 @@ fun ProductItemCard(
                         model = imageRequest,
                         contentDescription = "Imagen",
                         modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
+                        contentScale = ContentScale.Crop,
+                        onError = {
+                            val raw = GitHubImageStore.fallbackRawUrl(displayUrl)
+                            if (raw != null && raw != displayUrl) displayUrl = raw
+                        }
                     )
                 } else {
                     Icon(Icons.Default.AddCircle, contentDescription = "Sin imagen", tint = Color.White.copy(alpha = 0.8f), modifier = Modifier.size(32.dp))

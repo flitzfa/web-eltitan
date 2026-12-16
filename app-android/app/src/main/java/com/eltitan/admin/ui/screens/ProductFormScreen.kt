@@ -47,6 +47,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import coil.request.CachePolicy
 import coil.size.Precision
+import com.eltitan.admin.data.GitHubImageStore
 import com.eltitan.admin.data.Product
 import com.eltitan.admin.ui.theme.*
 import com.eltitan.admin.ui.viewmodel.ProductViewModel
@@ -395,9 +396,10 @@ fun ProductFormScreen(
             ) {
                 val displayMainImageUrl = selectedMainImageUri ?: imageUrl.takeIf { it.isNotBlank() }
                 if (displayMainImageUrl != null) {
+                    var resolvedMainImage by remember(displayMainImageUrl) { mutableStateOf<Any>(displayMainImageUrl) }
                     AsyncImage(
                         model = ImageRequest.Builder(LocalContext.current)
-                            .data(displayMainImageUrl)
+                            .data(resolvedMainImage)
                             .crossfade(true)
                             .diskCachePolicy(CachePolicy.ENABLED)
                             .memoryCachePolicy(CachePolicy.ENABLED)
@@ -405,7 +407,12 @@ fun ProductFormScreen(
                             .build(),
                         contentDescription = "Imagen del producto seleccionada",
                         modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
+                        contentScale = ContentScale.Crop,
+                        onError = {
+                            val current = resolvedMainImage as? String ?: return@AsyncImage
+                            val raw = GitHubImageStore.fallbackRawUrl(current)
+                            if (raw != null && raw != current) resolvedMainImage = raw
+                        }
                     )
                     // Píldora oscura con buen contraste para indicar que se puede cambiar la foto
                     Box(
@@ -978,9 +985,10 @@ fun ProductFormScreen(
                                                         imagePickerTarget = ImagePickerTarget.Variant(variant)
                                                     }
                                             ) {
+                                                var resolvedVariantImage by remember(displayVariantImage) { mutableStateOf<Any>(displayVariantImage) }
                                                 AsyncImage(
                                                     model = ImageRequest.Builder(LocalContext.current)
-                                                        .data(displayVariantImage)
+                                                        .data(resolvedVariantImage)
                                                         .crossfade(true)
                                                         .diskCachePolicy(CachePolicy.ENABLED)
                                                         .memoryCachePolicy(CachePolicy.ENABLED)
@@ -988,7 +996,12 @@ fun ProductFormScreen(
                                                         .build(),
                                                     contentDescription = "Miniatura para $variant",
                                                     modifier = Modifier.fillMaxSize(),
-                                                    contentScale = ContentScale.Crop
+                                                    contentScale = ContentScale.Crop,
+                                                    onError = {
+                                                        val current = resolvedVariantImage as? String ?: return@AsyncImage
+                                                        val raw = GitHubImageStore.fallbackRawUrl(current)
+                                                        if (raw != null && raw != current) resolvedVariantImage = raw
+                                                    }
                                                 )
                                             }
 
