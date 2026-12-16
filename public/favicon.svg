@@ -1,13 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="El Titán">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e11d68"/>
-      <stop offset="1" stop-color="#a80e4a"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C152B"/>
+      <stop offset="55%" stop-color="#142E6E"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
     </linearGradient>
+    <radialGradient id="bGold" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(268 156) rotate(48) scale(215)">
+      <stop stop-color="#FEF08A"/>
+      <stop offset="0.48" stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#C2410C"/>
+    </radialGradient>
+    <radialGradient id="bSky" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(136 226) rotate(50) scale(155)">
+      <stop stop-color="#BAE6FD"/>
+      <stop offset="0.52" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </radialGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
-  <g font-family="Georgia, 'Times New Roman', serif" font-weight="bold">
-    <text x="12" y="43" font-size="27" fill="#ffffff">E</text>
-    <text x="27" y="43" font-size="27" fill="#f7c75a">T</text>
-  </g>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <!-- Curled strings -->
+  <path d="M168 364C158 402 184 422 170 458" stroke="rgba(255,255,255,0.48)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M296 346C312 392 276 420 294 466" stroke="#FDE68A" stroke-width="12" stroke-linecap="round"/>
+  <!-- Secondary sky-blue balloon -->
+  <ellipse cx="164" cy="264" rx="84" ry="100" transform="rotate(-12 164 264)" fill="url(#bSky)"/>
+  <ellipse cx="136" cy="224" rx="18" ry="34" transform="rotate(-24 136 224)" fill="rgba(255,255,255,0.38)"/>
+  <path d="M156 360L178 360L167 376Z" fill="#2563EB"/>
+  <!-- Main marigold balloon -->
+  <ellipse cx="298" cy="212" rx="114" ry="136" transform="rotate(6 298 212)" fill="url(#bGold)"/>
+  <ellipse cx="258" cy="158" rx="24" ry="46" transform="rotate(-18 258 158)" fill="rgba(255,255,255,0.46)"/>
+  <path d="M284 344L310 344L297 364Z" fill="#D97706"/>
+  <!-- Crisp sparkle -->
+  <path d="M416 74L426 106L458 116L426 126L416 158L406 126L374 116L406 106L416 74Z" fill="#FDE047"/>
+  <circle cx="110" cy="112" r="14" fill="#7DD3FC" opacity="0.9"/>
 </svg>
