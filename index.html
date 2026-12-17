@@ -33,11 +33,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://firestore.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="/web-eltitan/assets/main-CZWVy2Wp.js"></script>
+  <script type="module" crossorigin src="/web-eltitan/assets/main-uQYoBDWw.js"></script>
   <link rel="modulepreload" crossorigin href="/web-eltitan/assets/rolldown-runtime-CGguqr29.js">
   <link rel="modulepreload" crossorigin href="/web-eltitan/assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="modulepreload" crossorigin href="/web-eltitan/assets/firebase-config-BhimrvHy.js">
-  <link rel="stylesheet" crossorigin href="/web-eltitan/assets/main-ulGLdqFY.css">
+  <link rel="stylesheet" crossorigin href="/web-eltitan/assets/main-DhcpKVJe.css">
 <link rel="manifest" href="/web-eltitan/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/web-eltitan/registerSW.js"></script></head>
 <body>
     <a class="skip-link" href="#catalogo">Ir al catálogo</a>
@@ -235,7 +235,14 @@
                 </fieldset>
                 <p class="quick-view-selection" id="quick-view-selection" aria-live="polite"></p>
                 <div class="quick-view-actions">
-                    <button class="button button--primary button--full" id="quick-view-add" type="button">Sumar al pedido</button>
+                    <div class="quick-view-add-row">
+                        <div class="qv-qty" id="quick-view-qty-control" role="group" aria-label="Cantidad">
+                            <button class="qv-qty-btn" id="quick-view-qty-dec" type="button" aria-label="Restar una unidad">−</button>
+                            <span class="qv-qty-value" id="quick-view-qty" aria-live="polite">1</span>
+                            <button class="qv-qty-btn" id="quick-view-qty-inc" type="button" aria-label="Sumar una unidad">+</button>
+                        </div>
+                        <button class="button button--primary quick-view-add-btn" id="quick-view-add" type="button">Agregar al pedido</button>
+                    </div>
                     <button class="quick-view-share" id="quick-view-share" type="button">Copiar enlace del producto</button>
                 </div>
             </div>
