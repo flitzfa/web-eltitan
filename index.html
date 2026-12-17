@@ -231,7 +231,14 @@
                 </fieldset>
                 <p class="quick-view-selection" id="quick-view-selection" aria-live="polite"></p>
                 <div class="quick-view-actions">
-                    <button class="button button--primary button--full" id="quick-view-add" type="button">Sumar al pedido</button>
+                    <div class="quick-view-add-row">
+                        <div class="qv-qty" id="quick-view-qty-control" role="group" aria-label="Cantidad">
+                            <button class="qv-qty-btn" id="quick-view-qty-dec" type="button" aria-label="Restar una unidad">−</button>
+                            <span class="qv-qty-value" id="quick-view-qty" aria-live="polite">1</span>
+                            <button class="qv-qty-btn" id="quick-view-qty-inc" type="button" aria-label="Sumar una unidad">+</button>
+                        </div>
+                        <button class="button button--primary quick-view-add-btn" id="quick-view-add" type="button">Agregar al pedido</button>
+                    </div>
                     <button class="quick-view-share" id="quick-view-share" type="button">Copiar enlace del producto</button>
                 </div>
             </div>

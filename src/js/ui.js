@@ -1,6 +1,6 @@
 import { PRODUCTS, CATEGORIES, getDb, FIREBASE_CONFIG_MISSING, WHATSAPP_NUMBER, ENABLE_STOCK, GITHUB_IMAGES_PAGES_BASE, GITHUB_IMAGES_CDN_BASE, GITHUB_IMAGES_RAW_BASE } from './firebase-config.js';
 import { DEMO_PRODUCTS, DEMO_CATEGORIES } from './demo-catalog.js';
-import { addToCart, announce, copyText, getProductCartQuantity } from './cart.js';
+import { addToCart, announce, copyText, decrementProductInCart, getProductCartQuantity } from './cart.js';
 
 const currency = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 });
 const focusableSelector = 'a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -27,6 +27,7 @@ let demoMode = false;
 let demoTimer = null;
 let activeProduct = null;
 let activeVariant = '';
+let activeQuantity = 1;
 let pendingProductId = '';
 let quickViewLastFocus = null;
 let quickViewCloseTimer = null;
@@ -430,27 +431,54 @@ function renderProductsState() {
     updateCatalogSummary(currentSortedProducts.length);
 }
 
-function updateProductActionButton(button, product) {
+function updateProductCardAction(slot, product) {
     const soldOut = isProductSoldOut(product);
     const inCartQty = getProductCartQuantity(product.id);
+    const singleVariant = product.variants.length <= 1;
+
+    if (!soldOut && singleVariant && inCartQty > 0) {
+        const stepper = makeElement('div', 'card-qty-stepper');
+        const dec = makeElement('button', 'card-qty-btn', '−');
+        dec.type = 'button';
+        dec.setAttribute('aria-label', `Quitar una unidad de ${product.name}`);
+        dec.addEventListener('click', () => decrementProductInCart(product.id, product.variants[0]));
+
+        const val = makeElement('span', 'card-qty-value', String(inCartQty));
+        val.setAttribute('aria-label', `En el pedido: ${inCartQty}`);
+
+        const inc = makeElement('button', 'card-qty-btn', '+');
+        inc.type = 'button';
+        inc.setAttribute('aria-label', `Sumar una unidad de ${product.name}`);
+        inc.addEventListener('click', () => addToCart(product, product.variants[0], imageForVariant(product, product.variants[0]), 1));
+
+        stepper.append(dec, val, inc);
+        slot.replaceChildren(stepper);
+        return;
+    }
+
+    const button = makeElement('button', 'product-action');
+    button.type = 'button';
     button.disabled = soldOut;
     button.classList.toggle('is-in-cart', !soldOut && inCartQty > 0);
     if (soldOut) {
         button.textContent = 'Agotado';
     } else if (inCartQty > 0) {
-        button.textContent = product.variants.length > 1
-            ? `En el pedido (${inCartQty})`
-            : `En el pedido (${inCartQty}) · Sumar`;
+        button.textContent = `En el pedido (${inCartQty}) · Elegir`;
     } else {
-        button.textContent = product.variants.length > 1 ? 'Elegir opción' : 'Agregar';
+        button.textContent = singleVariant ? 'Agregar' : 'Elegir opción';
     }
+    button.addEventListener('click', () => {
+        if (!singleVariant) openQuickView(product);
+        else addToCart(product, product.variants[0], imageForVariant(product, product.variants[0]), 1);
+    });
+    slot.replaceChildren(button);
 }
 
 function syncProductCardsCartState() {
     document.querySelectorAll('.product-card[data-product-id]').forEach(card => {
         const product = PRODUCTS.find(item => item.id === card.dataset.productId);
-        const button = card.querySelector('.product-action');
-        if (product && button) updateProductActionButton(button, product);
+        const slot = card.querySelector('.product-action-slot');
+        if (product && slot) updateProductCardAction(slot, product);
     });
 }
 
@@ -490,15 +518,10 @@ function createProductCard(product) {
     if (!hasVariants) metaLine.setAttribute('aria-hidden', 'true');
     info.append(metaLine);
 
-    const action = makeElement('button', 'product-action');
-    action.type = 'button';
-    updateProductActionButton(action, product);
-    action.addEventListener('click', () => {
-        if (product.variants.length > 1) openQuickView(product);
-        else addToCart(product, product.variants[0], imageForVariant(product, product.variants[0]));
-    });
+    const actionSlot = makeElement('div', 'product-action-slot');
+    updateProductCardAction(actionSlot, product);
 
-    card.append(mediaButton, info, action);
+    card.append(mediaButton, info, actionSlot);
     return card;
 }
 
@@ -708,12 +731,18 @@ function updateQuickViewImage() {
 
 function updateQuickViewActionButton() {
     const addButton = document.getElementById('quick-view-add');
+    const qtyControl = document.getElementById('quick-view-qty-control');
+    const qtyValue = document.getElementById('quick-view-qty');
+    const qtyDec = document.getElementById('quick-view-qty-dec');
     if (!addButton || !activeProduct) return;
     const unavailable = isProductSoldOut(activeProduct) || isVariantOutOfStock(activeProduct, activeVariant);
     addButton.disabled = unavailable;
+    if (qtyControl) qtyControl.hidden = unavailable;
+    if (qtyValue) qtyValue.textContent = String(activeQuantity);
+    if (qtyDec) qtyDec.disabled = activeQuantity <= 1;
     addButton.textContent = unavailable
         ? (activeProduct.variants.length > 1 ? 'Variante sin stock' : 'Agotado')
-        : 'Agregar al pedido';
+        : (activeQuantity > 1 ? `Agregar ${activeQuantity} al pedido` : 'Agregar al pedido');
 }
 
 function renderVariantOptions(product) {
@@ -734,6 +763,7 @@ function renderVariantOptions(product) {
         button.setAttribute('aria-checked', String(variant === activeVariant));
         button.addEventListener('click', () => {
             activeVariant = variant;
+            activeQuantity = 1;
             container.querySelectorAll('.variant-option').forEach(option => option.setAttribute('aria-checked', String(option === button)));
             updateQuickViewImage();
         });
@@ -754,6 +784,7 @@ function openQuickView(product) {
     if (!modal) return;
     window.clearTimeout(quickViewCloseTimer);
     activeProduct = product;
+    activeQuantity = 1;
     activeVariant = product.variants.find(variant => !isVariantOutOfStock(product, variant))
         || product.variants[0]
         || 'Único';
@@ -858,11 +889,28 @@ function initQuickView() {
     const modal = document.getElementById('quick-view');
     document.getElementById('quick-view-close')?.addEventListener('click', closeQuickView);
     document.getElementById('modal-backdrop')?.addEventListener('click', closeQuickView);
+    document.getElementById('quick-view-qty-dec')?.addEventListener('click', () => {
+        if (activeQuantity > 1) {
+            activeQuantity -= 1;
+            updateQuickViewActionButton();
+        }
+    });
+    document.getElementById('quick-view-qty-inc')?.addEventListener('click', () => {
+        if (activeQuantity < 99) {
+            activeQuantity += 1;
+            updateQuickViewActionButton();
+        }
+    });
     document.getElementById('quick-view-add')?.addEventListener('click', () => {
         if (!activeProduct) return;
         if (isProductSoldOut(activeProduct) || isVariantOutOfStock(activeProduct, activeVariant)) return;
-        addToCart(activeProduct, activeVariant, imageForVariant(activeProduct, activeVariant));
-        closeQuickView();
+        addToCart(activeProduct, activeVariant, imageForVariant(activeProduct, activeVariant), activeQuantity);
+        activeQuantity = 1;
+        if (activeProduct.variants.length > 1) {
+            updateQuickViewActionButton();
+        } else {
+            closeQuickView();
+        }
     });
     document.getElementById('quick-view-share')?.addEventListener('click', () => {
         if (!activeProduct) return;

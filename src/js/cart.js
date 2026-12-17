@@ -210,12 +210,13 @@ function renderCart() {
     window.dispatchEvent(new CustomEvent('eltitan:cart-changed'));
 }
 
-function addToCart(product, variant, image) {
+function addToCart(product, variant = 'Único', image = '', quantity = 1) {
     if (!product) return;
+    const qty = Math.max(1, Math.min(99, Math.floor(Number(quantity) || 1)));
     const selectedVariant = safeText(variant, 'Único');
     const existing = cart.find(item => item.id === product.id && item.variant === selectedVariant);
     if (existing) {
-        existing.quantity += 1;
+        existing.quantity += qty;
         if (!existing.image) existing.image = safeImageUrl(image || product.image);
     } else {
         cart.push(normalizeCartItem({
@@ -223,13 +224,23 @@ function addToCart(product, variant, image) {
             name: product.name,
             price: product.price,
             variant: selectedVariant,
-            quantity: 1,
+            quantity: qty,
             sku: product.sku,
             image: image || product.image
         }));
     }
     saveCart();
-    announce(`${product.name} se agregó al pedido.`);
+    const variantSuffix = selectedVariant !== 'Único' ? ` (${selectedVariant})` : '';
+    announce(qty > 1
+        ? `Se agregaron ${qty} × ${product.name}${variantSuffix} al pedido.`
+        : `${product.name}${variantSuffix} se agregó al pedido.`);
+}
+
+function decrementProductInCart(productId, variant = 'Único') {
+    const selectedVariant = safeText(variant, 'Único');
+    const index = cart.findIndex(item => item.id === productId && item.variant === selectedVariant);
+    if (index === -1) return;
+    changeQuantity(index, -1);
 }
 
 function changeQuantity(index, amount) {
@@ -496,4 +507,4 @@ function initCart() {
     updatePaymentInfo();
 }
 
-export { addToCart, announce, closeCart, copyText, getProductCartQuantity, initCart, openCart, renderCart };
+export { addToCart, announce, closeCart, copyText, decrementProductInCart, getProductCartQuantity, initCart, openCart, renderCart };
