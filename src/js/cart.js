@@ -375,7 +375,7 @@ function buildOrderMessage() {
     const delivery = document.getElementById('delivery-method')?.value || 'A coordinar';
     const payment = document.getElementById('payment-method')?.value || 'A coordinar';
     let total = 0;
-    const lines = ['¡Hola *El Titán*! 🎈 Quiero hacer el siguiente pedido:', ''];
+    const lines = ['¡Hola *El Titán*! Quiero hacer el siguiente pedido:', ''];
     cart.forEach((item, index) => {
         const subtotal = item.price * item.quantity;
         total += subtotal;
