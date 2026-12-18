@@ -460,6 +460,64 @@ function syncCheckoutLabels() {
     if (copyButton) copyButton.hidden = !WHATSAPP_NUMBER;
 }
 
+function initCustomCartSelects() {
+    const selects = [...document.querySelectorAll('.cart-select')];
+    if (!selects.length) return;
+
+    const closeAll = (except = null) => {
+        selects.forEach(wrap => {
+            if (wrap === except) return;
+            const trigger = wrap.querySelector('.cart-select-trigger');
+            const menu = wrap.querySelector('.cart-select-menu');
+            wrap.classList.remove('is-open');
+            trigger?.setAttribute('aria-expanded', 'false');
+            if (menu) menu.hidden = true;
+        });
+    };
+
+    selects.forEach(wrap => {
+        const trigger = wrap.querySelector('.cart-select-trigger');
+        const menu = wrap.querySelector('.cart-select-menu');
+        const hiddenInput = document.getElementById(wrap.dataset.selectTarget);
+        const labelSpan = trigger?.querySelector('span');
+        const options = [...wrap.querySelectorAll('.cart-select-option')];
+        if (!trigger || !menu || !hiddenInput) return;
+
+        // Solo responde a un clic completo (click), nunca a mousedown ni al texto del título.
+        trigger.addEventListener('click', event => {
+            event.stopPropagation();
+            const willOpen = menu.hidden;
+            closeAll(willOpen ? wrap : null);
+            wrap.classList.toggle('is-open', willOpen);
+            trigger.setAttribute('aria-expanded', String(willOpen));
+            menu.hidden = !willOpen;
+        });
+
+        options.forEach(option => {
+            option.addEventListener('click', event => {
+                event.stopPropagation();
+                const value = option.dataset.value || '';
+                hiddenInput.value = value;
+                if (labelSpan) labelSpan.textContent = option.textContent.trim();
+                options.forEach(opt => opt.setAttribute('aria-selected', String(opt === option)));
+                closeAll();
+                hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
+                trigger.focus();
+            });
+        });
+    });
+
+    drawer?.addEventListener('click', event => {
+        if (!event.target.closest('.cart-select')) closeAll();
+    });
+    drawer?.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && selects.some(w => w.classList.contains('is-open'))) {
+            event.stopPropagation();
+            closeAll();
+        }
+    });
+}
+
 function initCart() {
     // Sin número configurado el CSS muestra la pista de .env y el botón principal copia.
     document.documentElement.classList.toggle('no-whatsapp', !WHATSAPP_NUMBER);
@@ -476,6 +534,7 @@ function initCart() {
     });
     confirmModal?.addEventListener('keydown', trapConfirmFocus);
     document.getElementById('payment-method')?.addEventListener('change', updatePaymentInfo);
+    initCustomCartSelects();
     // data-mode lo fija renderCart(): 'send' abre WhatsApp, 'copy' copia el pedido.
     document.getElementById('checkout-btn')?.addEventListener('click', event => {
         if (event.currentTarget.dataset.mode === 'copy') copyOrderMessage();
