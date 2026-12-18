@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- El Titán · Cotillón & Decoración — paleta de marca -->
-    <color name="eltitan_ivory">#FFFFFBF7</color>
-    <color name="eltitan_cream">#FFFFF2E8</color>
-    <color name="eltitan_sand">#FFF0E0D2</color>
-    <color name="eltitan_coral">#FFE11D68</color>
-    <color name="eltitan_coral_dark">#FFBE1256</color>
-    <color name="eltitan_coral_soft">#FFFFE4EE</color>
-    <color name="eltitan_gold">#FFD97706</color>
+    <!-- El Titán · Cotillón & Decoración — paleta oficial -->
+    <color name="eltitan_ivory">#FFF6F8FC</color>
+    <color name="eltitan_cream">#FFEAEFF8</color>
+    <color name="eltitan_sand">#FFDCE5F4</color>
+    <color name="eltitan_coral">#FF1D4ED8</color>
+    <color name="eltitan_coral_dark">#FF1E40AF</color>
+    <color name="eltitan_coral_soft">#FFDBEAFE</color>
+    <color name="eltitan_gold">#FFF59E0B</color>
     <color name="eltitan_gold_soft">#FFFEF3C7</color>
-    <color name="eltitan_violet">#FF7C3AED</color>
-    <color name="eltitan_violet_soft">#FFF3E8FF</color>
-    <color name="eltitan_ink">#FF1F1A24</color>
-    <color name="eltitan_soft_ink">#FF4A3F52</color>
-    <color name="eltitan_line">#FFF6ECE4</color>
+    <color name="eltitan_violet">#FF0EA5E9</color>
+    <color name="eltitan_violet_soft">#FFE0F2FE</color>
+    <color name="eltitan_ink">#FF0C152B</color>
+    <color name="eltitan_soft_ink">#FF334155</color>
+    <color name="eltitan_line">#FFE2E8F0</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

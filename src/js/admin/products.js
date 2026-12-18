@@ -190,7 +190,7 @@ async function deleteProduct(id) {
         await db.collection("products").doc(id).delete();
     } catch (err) {
         console.error("Error al eliminar producto:", err);
-        alert("Error al eliminar el producto.");
+        showAdminMessage("Error al eliminar el producto.");
     }
 }
 
@@ -433,19 +433,19 @@ productForm.addEventListener("submit", async (e) => {
     const sku = productSku.value.trim();
 
     if (!name) {
-        alert("Poné el nombre del producto (ej: Set de Globos Metalizados).");
+        showAdminMessage("Poné el nombre del producto (ej: Set de Globos Metalizados).");
         productName.focus();
         return;
     }
 
     if (!category) {
-        alert("Elegí una categoría (si no hay ninguna, creala primero arriba).");
+        showAdminMessage("Elegí una categoría (si no hay ninguna, creala primero arriba).");
         productCategory.focus();
         return;
     }
 
     if (isNaN(price) || price < 0) {
-        alert("Cargá un precio válido, sin signos ni letras (ej: 4500).");
+        showAdminMessage("Cargá un precio válido, sin signos ni letras (ej: 4500).");
         productPrice.focus();
         return;
     }
@@ -453,13 +453,13 @@ productForm.addEventListener("submit", async (e) => {
     // Cada variante necesita nombre: si cargaron foto sin nombre, no se puede asociar.
     const variantWithoutName = variantsList.find((v) => (v.file || v.imageUrl) && !(v.name || "").trim());
     if (variantWithoutName) {
-        alert("Hay una variante con foto pero sin nombre. Poné uno (ej: Dorado, Fucsia) o sacá esa variante.");
+        showAdminMessage("Hay una variante con foto pero sin nombre. Poné uno (ej: Dorado, Fucsia) o sacá esa variante.");
         return;
     }
 
     const db = getDb();
     if (!db) {
-        alert("Firebase no está configurado. Cargá las variables VITE_FIREBASE_* en .env.");
+        showAdminMessage("Firebase no está configurado. Cargá las variables VITE_FIREBASE_* en .env.");
         return;
     }
 
@@ -546,7 +546,7 @@ productForm.addEventListener("submit", async (e) => {
         closeModal();
     } catch (err) {
         console.error("Error al guardar producto:", err);
-        alert(err?.message || "Error al guardar el producto en Firestore.");
+        showAdminMessage(err?.message || "Error al guardar el producto en Firestore.");
         productSaveBtn.disabled = false;
         productSaveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Guardar Producto';
     }

@@ -3,33 +3,34 @@ package com.eltitan.admin.ui.theme
 import androidx.compose.ui.graphics.Color
 
 // ============================================================
-// El Titán · Cotillón & Decoración — paleta de la web
-// Marfil cálido, coral-fucsia, dorado y violeta (mismos valores que src/css/main.css)
+// El Titán · Cotillón & Decoración — paleta oficial
+// Azul noche, cobalto eléctrico, marigold, celeste y galería luminosa
+// (mismos valores que src/css/main.css y el logo oficial)
 // ============================================================
 
-// Primario: coral-fucsia (botones, acentos fuertes, precios)
-val PrimaryCoral = Color(0xFFE11D68)        // #E11D68 marca principal
-val PrimaryCoralDark = Color(0xFFBE1256)    // #BE1256 pressed / hover
-val PrimaryCoralSoft = Color(0xFFFFE4EE)    // #FFE4EE fondos suaves y chips
+// Primario: cobalto eléctrico (botones, acentos fuertes, precios)
+val PrimaryCoral = Color(0xFF1D4ED8)        // #1D4ED8 marca principal
+val PrimaryCoralDark = Color(0xFF1E40AF)    // #1E40AF pressed / hover
+val PrimaryCoralSoft = Color(0xFFDBEAFE)    // #DBEAFE fondos suaves y chips
 
-// Secundario: dorado cálido (badges, destacados, estrellas)
-val AccentGold = Color(0xFFD97706)          // #D97706
+// Secundario: marigold festivo (badges, destacados, estrellas)
+val AccentGold = Color(0xFFF59E0B)          // #F59E0B
 val AccentGoldSoft = Color(0xFFFEF3C7)      // #FEF3C7
 
-// Terciario: violeta (detalles, links, degradés)
-val AccentViolet = Color(0xFF7C3AED)        // #7C3AED
-val AccentVioletSoft = Color(0xFFF3E8FF)    // #F3E8FF
+// Terciario: celeste (globo secundario, detalles, degradés)
+val AccentViolet = Color(0xFF0EA5E9)        // #0EA5E9
+val AccentVioletSoft = Color(0xFFE0F2FE)    // #E0F2FE
 
 // Fondos y superficies
-val IvoryBackground = Color(0xFFFFFBF7)     // #FFFBF7 fondo marfil cálido
-val CreamFieldBg = Color(0xFFFFF2E8)        // #FFF2E8 contenedores / campos
-val ChipBg = Color(0xFFF0E0D2)              // #F0E0D2 chips y separadores suaves
+val IvoryBackground = Color(0xFFF6F8FC)     // #F6F8FC fondo galería luminosa
+val CreamFieldBg = Color(0xFFEAEFF8)        // #EAEFF8 contenedores / campos
+val ChipBg = Color(0xFFDCE5F4)              // #DCE5F4 chips y separadores suaves
 
 // Tinta y líneas
-val InkBlack = Color(0xFF1F1A24)            // #1F1A24 títulos fuertes
-val SoftInk = Color(0xFF4A3F52)             // #4A3F52 texto de cuerpo
-val LineDivider = Color(0xFFF6ECE4)         // #F6ECE4 bordes y divisores
+val InkBlack = Color(0xFF0C152B)            // #0C152B azul noche / títulos fuertes
+val SoftInk = Color(0xFF334155)             // #334155 texto de cuerpo
+val LineDivider = Color(0xFFE2E8F0)         // #E2E8F0 bordes y divisores
 
-// Acentos heredados de la UI (se mantienen para no tocar las pantallas)
-val AccentCoral = Color(0xFFE11D68)         // #E11D68 detalle de acento
-val SoftPink = Color(0xFFFFE4EE)            // #FFE4EE blush suave
+// Acentos heredados de la UI (se mantienen los nombres para compatibilidad con pantallas)
+val AccentCoral = Color(0xFF1D4ED8)         // #1D4ED8 detalle de acento
+val SoftPink = Color(0xFFDBEAFE)            // #DBEAFE tinte suave cobalto

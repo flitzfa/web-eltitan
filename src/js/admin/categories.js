@@ -126,20 +126,20 @@ categoryForm.addEventListener("submit", async (e) => {
     const icon = catIcon.value.trim() || "✨";
 
     if (!name) {
-        alert("Poné el nombre de la categoría (ej: Globos).");
+        showAdminMessage("Poné el nombre de la categoría (ej: Globos).");
         catName.focus();
         return;
     }
 
     if (categoriesCache.some((cat) => cat.name.toLowerCase() === name.toLowerCase())) {
-        alert(`La categoría "${name}" ya existe.`);
+        showAdminMessage(`La categoría "${name}" ya existe.`);
         catName.focus();
         return;
     }
 
     const db = getDb();
     if (!db) {
-        alert(DB_MISSING_MESSAGE);
+        showAdminMessage(DB_MISSING_MESSAGE);
         return;
     }
 
@@ -148,7 +148,7 @@ categoryForm.addEventListener("submit", async (e) => {
         categoryForm.reset();
     } catch (err) {
         console.error("Error al crear categoría:", err);
-        alert("No se pudo crear la categoría. Revisá tu sesión y las reglas de Firestore.");
+        showAdminMessage("No se pudo crear la categoría. Revisá tu sesión y las reglas de Firestore.");
     }
 });
 
@@ -161,7 +161,7 @@ async function deleteCategory(id) {
         await db.collection("categories").doc(id).delete();
     } catch (err) {
         console.error("Error al eliminar categoría:", err);
-        alert("Error al eliminar la categoría.");
+        showAdminMessage("Error al eliminar la categoría.");
     }
 }
 

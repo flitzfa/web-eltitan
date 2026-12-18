@@ -718,7 +718,7 @@ fun ProductFormScreen(
                             color = if (paused) MaterialTheme.colorScheme.error else InkBlack
                         )
                         Text(
-                            text = if (paused) "Oculto del catálogo web sin perder fotos ni datos." else "Tus clientas pueden verlo y pedirlo en la web.",
+                            text = if (paused) "Oculto del catálogo web sin perder fotos ni datos." else "Tus clientes pueden verlo y pedirlo en la web.",
                             style = MaterialTheme.typography.bodySmall,
                             color = SoftInk
                         )

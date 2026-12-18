@@ -88,7 +88,7 @@ class ProductRepository(private val context: Context) {
                             Category(id = "globos", name = "Globos", icon = "🎈"),
                             Category(id = "decoracion", name = "Decoración", icon = "🎉"),
                             Category(id = "velas", name = "Velas", icon = "🕯️"),
-                            Category(id = "descartables", name = "Descartables", icon = "🥤"),
+                            Category(id = "adornos", name = "Adornos", icon = "✨"),
                             Category(id = "cotillon", name = "Cotillón", icon = "🎊")
                         )
                         for (cat in defaults) {

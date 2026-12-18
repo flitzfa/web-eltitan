@@ -24,15 +24,15 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.PI
 import kotlin.math.sin
 
-// Lenguaje visual de El Titán: tarjetas de vidrio con degradé coral → dorado → violeta,
-// fondo marfil con círculos flotantes de fiesta y formas píldora.
+// Lenguaje visual de El Titán: tarjetas de vidrio en degradé azul noche → cobalto → celeste,
+// fondo claro luminoso con círculos flotantes suaves y formas píldora.
 
 val CardRadius = 20.dp
 val PillShape = RoundedCornerShape(50)
 val GlassCardShape = RoundedCornerShape(CardRadius)
 
-// Degradé de marca para las tarjetas: coral → dorado → violeta
-val TitanGlassColors = listOf(PrimaryCoral, AccentGold, AccentViolet)
+// Degradé de marca para las tarjetas: azul noche → cobalto → celeste (alto contraste con texto blanco)
+val TitanGlassColors = listOf(InkBlack, PrimaryCoral, AccentViolet)
 
 /** Círculos suaves de la marca que flotan lentamente detrás de todas las pantallas. */
 @Composable

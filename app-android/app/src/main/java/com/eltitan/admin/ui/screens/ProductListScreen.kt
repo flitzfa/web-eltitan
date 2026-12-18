@@ -167,10 +167,13 @@ fun ProductListScreen(
                         color = InkBlack
                     )
                     Text(
-                        text = if (pausedCount > 0) {
-                            "${products.size} productos · $pausedCount pausado${if (pausedCount == 1) "" else "s"}"
-                        } else {
-                            "${products.size} productos en el catálogo"
+                        text = run {
+                            val prodWord = if (products.size == 1) "producto" else "productos"
+                            if (pausedCount > 0) {
+                                "${products.size} $prodWord · $pausedCount pausado${if (pausedCount == 1) "" else "s"}"
+                            } else {
+                                "${products.size} $prodWord en el catálogo"
+                            }
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = SoftInk.copy(alpha = 0.7f)

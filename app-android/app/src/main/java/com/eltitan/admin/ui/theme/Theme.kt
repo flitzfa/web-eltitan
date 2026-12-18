@@ -21,15 +21,15 @@ private val DarkColorScheme =
     secondary = AccentGold,
     tertiary = AccentViolet,
     background = InkBlack,
-    surface = Color(0xFF2A2331),
+    surface = Color(0xFF121F3D),
     onPrimary = Color.White,
     onSecondary = InkBlack,
     onTertiary = Color.White,
-    onBackground = Color(0xFFFFFBF7),
-    onSurface = Color(0xFFFFFBF7),
-    surfaceVariant = Color(0xFF3A3143),
-    onSurfaceVariant = Color(0xFFE8DDEA),
-    outline = Color(0xFF5A4F63)
+    onBackground = Color(0xFFF6F8FC),
+    onSurface = Color(0xFFF6F8FC),
+    surfaceVariant = Color(0xFF1C2D52),
+    onSurfaceVariant = Color(0xFFDCE5F4),
+    outline = Color(0xFF334155)
   )
 
 private val LightColorScheme =
