@@ -32,11 +32,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://firestore.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="/web-eltitan/assets/main-UaC-8gno.js"></script>
+  <script type="module" crossorigin src="/web-eltitan/assets/main-BqqRLY0s.js"></script>
   <link rel="modulepreload" crossorigin href="/web-eltitan/assets/rolldown-runtime-CGguqr29.js">
   <link rel="modulepreload" crossorigin href="/web-eltitan/assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="modulepreload" crossorigin href="/web-eltitan/assets/firebase-config-BhimrvHy.js">
-  <link rel="stylesheet" crossorigin href="/web-eltitan/assets/main-DhcpKVJe.css">
+  <link rel="stylesheet" crossorigin href="/web-eltitan/assets/main-BV09iiFB.css">
 <link rel="manifest" href="/web-eltitan/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/web-eltitan/registerSW.js"></script></head>
 <body>
     <a class="skip-link" href="#catalogo">Ir al catálogo</a>
@@ -256,18 +256,32 @@
             <div class="cart-items" id="cart-items"></div>
             <div class="cart-options" id="cart-options">
                 <div class="field-group">
-                    <label for="delivery-method">¿Cómo lo recibís?</label>
-                    <select id="delivery-method" name="delivery-method">
-                        <option value="Envío o punto de encuentro">Envío o punto de encuentro (a coordinar)</option>
-                        <option value="Retiro a coordinar">Retiro a coordinar</option>
-                    </select>
+                    <p class="field-label" id="delivery-label">¿Cómo lo recibís?</p>
+                    <div class="cart-select" data-select-target="delivery-method">
+                        <input type="hidden" id="delivery-method" name="delivery-method" value="Envío o punto de encuentro">
+                        <button class="cart-select-trigger" type="button" aria-labelledby="delivery-label delivery-value" aria-haspopup="listbox" aria-expanded="false">
+                            <span id="delivery-value">Envío o punto de encuentro (a coordinar)</span>
+                            <svg class="cart-select-chevron" aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"><path d="m5.5 7.5 4.5 5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <div class="cart-select-menu" role="listbox" aria-labelledby="delivery-label" hidden>
+                            <button class="cart-select-option" type="button" role="option" data-value="Envío o punto de encuentro" aria-selected="true">Envío o punto de encuentro (a coordinar)</button>
+                            <button class="cart-select-option" type="button" role="option" data-value="Retiro a coordinar" aria-selected="false">Retiro a coordinar</button>
+                        </div>
+                    </div>
                 </div>
                 <div class="field-group">
-                    <label for="payment-method">¿Cómo pagás?</label>
-                    <select id="payment-method" name="payment-method">
-                        <option value="Efectivo">Efectivo al entregar</option>
-                        <option value="Transferencia">Transferencia bancaria</option>
-                    </select>
+                    <p class="field-label" id="payment-label">¿Cómo pagás?</p>
+                    <div class="cart-select" data-select-target="payment-method">
+                        <input type="hidden" id="payment-method" name="payment-method" value="Efectivo">
+                        <button class="cart-select-trigger" type="button" aria-labelledby="payment-label payment-value" aria-haspopup="listbox" aria-expanded="false">
+                            <span id="payment-value">Efectivo al entregar</span>
+                            <svg class="cart-select-chevron" aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"><path d="m5.5 7.5 4.5 5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <div class="cart-select-menu" role="listbox" aria-labelledby="payment-label" hidden>
+                            <button class="cart-select-option" type="button" role="option" data-value="Efectivo" aria-selected="true">Efectivo al entregar</button>
+                            <button class="cart-select-option" type="button" role="option" data-value="Transferencia" aria-selected="false">Transferencia bancaria</button>
+                        </div>
+                    </div>
                 </div>
                 <div class="transfer-box" id="transfer-info" hidden>
                     <strong>Datos de transferencia</strong>
